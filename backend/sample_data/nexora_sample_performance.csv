@@ -1,0 +1,613 @@
+employee_id,employee_name,department,job_title,goal_code,goal_name,goal_name_ar,unit,weight,direction,department_goal_code,period,target,actual
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,463600.0,421300.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1324600.0,1312700.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,469200.0,439300.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1340500.0,1320300.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,474800.0,420200.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1356400.0,1220500.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,480300.0,418700.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1372300.0,1200100.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,485900.0,420500.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1388200.0,1311000.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,491400.0,436900.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1404100.0,1244400.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,353300.0,296000.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1009600.0,816000.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,357600.0,299500.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1021700.0,951700.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,361800.0,327500.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1033800.0,943600.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,366100.0,328400.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1045900.0,951800.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,370300.0,341300.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1058000.0,982700.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,374500.0,346200.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1070100.0,972500.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,397000.0,401600.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1134400.0,1206900.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,401800.0,406000.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1148000.0,1214100.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,406600.0,435000.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1161600.0,1103300.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,411300.0,416000.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1175200.0,1193800.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,416100.0,451200.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1188800.0,1311100.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,420800.0,615200.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1202400.0,1684600.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,475800.0,511200.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1359300.0,1495000.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,481500.0,502800.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1375600.0,1526300.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,487200.0,529700.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1391900.0,1469000.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,492900.0,503800.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1408200.0,1592000.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,498600.0,551500.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1424500.0,1593100.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,504300.0,629400.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1440800.0,1682600.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,478500.0,493500.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1367000.0,1377800.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,484200.0,461500.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1383400.0,1349300.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,489900.0,452800.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1399800.0,1451100.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,495700.0,480900.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1416200.0,1443900.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,501400.0,499900.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1432600.0,1384600.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,507200.0,485400.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1449000.0,1436900.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,423800.0,403000.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1210700.0,1112500.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,1.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,428800.0,399400.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1225200.0,1088600.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,2.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,433900.0,415100.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1239800.0,1265700.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,3.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,439000.0,426200.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1254300.0,1263800.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,2.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,444100.0,433200.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1268800.0,1281100.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,2.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,449200.0,481000.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1283400.0,1365100.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,1.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,362700.0,356300.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1036200.0,1089300.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,367000.0,401100.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1048600.0,1083200.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,371400.0,380600.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1061100.0,1213700.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,375700.0,410200.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1073500.0,1083300.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,380100.0,390300.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1085900.0,1054000.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,384400.0,397400.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G2-EMP-007,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1098400.0,1178200.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-06,465700.0,373700.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-06,1330600.0,1036400.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-07,471300.0,388200.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-07,1346600.0,909900.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-08,476900.0,388000.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-08,1362600.0,1155100.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-09,482500.0,400100.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-09,1378500.0,1171800.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-10,488100.0,428000.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-10,1394500.0,1091900.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G1-EMP-008,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,493700.0,387000.0
+EMP-008,Dana Zayed,Sales,Sales Lead,SAL-G2-EMP-008,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1410500.0,1366900.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,155.0,145.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.6
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,157.0,165.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.6
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,159.0,168.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.9
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,161.0,166.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.8
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,163.0,157.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.3
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G1-EMP-009,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,165.0,128.0
+EMP-009,Rania Tamimi,Marketing,Marketing Specialist,MKT-G2-EMP-009,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,4.2
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,171.0,179.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.6
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,173.0,181.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.9
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,175.0,179.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,5.1
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,177.0,175.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.9
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,179.0,174.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.4
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G1-EMP-010,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,181.0,164.0
+EMP-010,Tariq Yassin,Marketing,Marketing Specialist,MKT-G2-EMP-010,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,3.7
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,182.0,187.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.5
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,185.0,188.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.2
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,187.0,184.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.2
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,189.0,172.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,3.9
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,191.0,156.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,3.4
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G1-EMP-011,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,193.0,150.0
+EMP-011,Dana Qasim,Marketing,Marketing Specialist,MKT-G2-EMP-011,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,3.3
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,179.0,193.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.9
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,182.0,201.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.5
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,184.0,197.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.6
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,186.0,192.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.5
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,188.0,185.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,3.6
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G1-EMP-012,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,190.0,161.0
+EMP-012,Rania Barakat,Marketing,Marketing Specialist,MKT-G2-EMP-012,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,3.7
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,196.0,211.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.7
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,199.0,201.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.5
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,201.0,184.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.6
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,203.0,204.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.7
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,206.0,196.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.2
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G1-EMP-013,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,208.0,189.0
+EMP-013,Karim Haddad,Marketing,Campaign Manager,MKT-G2-EMP-013,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,4.1
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,130.0,121.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,2.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,132.0,126.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.3
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,3.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,133.0,121.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.7
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,3.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,135.0,129.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.3
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,1.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,136.0,128.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,2.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G1-EMP-014,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,138.0,119.0
+EMP-014,Rania Rahal,Marketing,Campaign Manager,MKT-G2-EMP-014,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,3.8
+EMP-014,Rania Rahal,Marketing,Campaign Manager,CERT-EMP-014,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,2.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,139.0,165.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,5.5
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,141.0,162.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,5.2
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,143.0,166.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,5.1
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,144.0,171.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,5.4
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,146.0,151.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.6
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G1-EMP-015,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,148.0,149.0
+EMP-015,Ziad Mansour,Marketing,Campaign Manager,MKT-G2-EMP-015,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,4.5
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-06,186.0,206.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-06,4.5,4.9
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-07,188.0,180.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-07,4.5,4.8
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-08,190.0,192.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-08,4.5,4.6
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-09,192.0,184.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-09,4.5,4.5
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-10,195.0,197.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-10,4.5,4.5
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G1-EMP-016,Marketing-qualified leads,العملاء المحتملون المؤهلون,leads,0.6,higher,MKT-G1,2026-11,197.0,185.0
+EMP-016,Dana Hamdan,Marketing,Growth Marketer,MKT-G2-EMP-016,Campaign conversion rate,معدل تحويل الحملات,%,0.4,higher,MKT-G2,2026-11,4.5,4.0
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,92.5
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,44.4,50.1
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,95.8
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,45.0,49.2
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,92.0
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,45.5,48.3
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,99.2
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,46.0,52.0
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,96.7
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,46.6,49.8
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G1-EMP-017,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,86.2
+EMP-017,Nadia Tamimi,Operations,Operations Analyst,OPS-G2-EMP-017,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,47.1,47.9
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,93.4
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,38.0,39.3
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,94.9
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,38.5,38.1
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,89.4
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,39.0,39.5
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,86.3
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,39.4,43.6
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,90.6
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,39.9,43.3
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G1-EMP-018,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,53.7
+EMP-018,Layla Nasser,Operations,Operations Analyst,OPS-G2-EMP-018,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,40.3,80.6
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,99.4
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,31.1,32.6
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,100.0
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,31.5,28.0
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,100.0
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,31.9,31.2
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,100.0
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,32.2,30.9
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,97.3
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,32.6,33.6
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G1-EMP-019,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,97.8
+EMP-019,Lina Aziz,Operations,Operations Analyst,OPS-G2-EMP-019,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,33.0,31.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,100.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,32.2,28.9
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,100.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,32.6,28.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,100.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,33.0,29.5
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,100.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,33.4,30.6
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,100.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,33.8,31.0
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G1-EMP-020,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,98.1
+EMP-020,Fadi Saleh,Operations,Operations Analyst,OPS-G2-EMP-020,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,34.2,33.6
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,40.5,35.3
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,40.9,37.6
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,41.4,36.9
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,41.9,35.5
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,42.4,37.1
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G1-EMP-021,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,100.0
+EMP-021,Fadi Tamimi,Operations,Fulfilment Coordinator,OPS-G2-EMP-021,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,42.9,36.2
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,87.9
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,46.0,47.4
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,2.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,88.3
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,46.5,46.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,1.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,85.5
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,47.1,51.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,3.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,84.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,47.6,51.8
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,2.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,89.6
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,48.2,52.8
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,2.0
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G1-EMP-022,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,79.8
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,OPS-G2-EMP-022,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,48.7,50.8
+EMP-022,Faris Darwish,Operations,Fulfilment Coordinator,CERT-EMP-022,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,1.0
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,100.0
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,46.9,42.2
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,100.0
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,47.5,42.4
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,100.0
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,48.0,44.7
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,96.6
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,48.6,52.1
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,97.7
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,49.1,43.9
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G1-EMP-023,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,93.6
+EMP-023,Nadia Yassin,Operations,Fulfilment Coordinator,OPS-G2-EMP-023,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,49.7,51.1
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-06,96.0,93.8
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-06,37.8,37.2
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-07,96.0,93.4
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-07,38.3,42.1
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-08,96.0,92.8
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-08,38.7,37.6
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-09,96.0,89.5
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-09,39.2,39.0
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-10,96.0,97.2
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-10,39.6,40.4
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G1-EMP-024,Orders fulfilled on time,الطلبات المنفذة في الوقت,%,0.6,higher,OPS-G1,2026-11,96.0,98.4
+EMP-024,Layla Barakat,Operations,Operations Lead,OPS-G2-EMP-024,Processing cost per order,تكلفة معالجة الطلب,SAR,0.4,lower,OPS-G2,2026-11,40.1,39.5
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.81
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,27.0
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.38
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,30.4
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.46
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,29.9
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.18
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,32.0
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.33
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,30.8
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G1-EMP-025,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,3.97
+EMP-025,Noura Darwish,Customer Success,Customer Success Manager,CS-G2-EMP-025,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,32.8
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.27
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,36.1
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.1
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,32.8
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.57
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,32.2
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.01
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,34.2
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.29
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,33.7
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G1-EMP-026,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.19
+EMP-026,Rania Hamdan,Customer Success,Customer Success Manager,CS-G2-EMP-026,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,37.7
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,5.0
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,27.5
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,5.0
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,29.7
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.97
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,30.2
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.55
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,28.3
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.58
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,29.6
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G1-EMP-027,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.41
+EMP-027,Omar Rahal,Customer Success,Customer Success Manager,CS-G2-EMP-027,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,29.1
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,5.0
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,28.0
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.57
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,28.8
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.33
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,26.1
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.79
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,27.1
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.66
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,32.2
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G1-EMP-028,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.27
+EMP-028,Reem Yassin,Customer Success,Customer Success Manager,CS-G2-EMP-028,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,32.4
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.19
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,30.3
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.63
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,31.3
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.61
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,31.1
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.94
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,31.4
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.68
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,29.3
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G1-EMP-029,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.72
+EMP-029,Yousef Aziz,Customer Success,Support Specialist,CS-G2-EMP-029,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,29.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.53
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,29.1
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,3.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.56
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,28.7
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,2.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.47
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,29.1
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,2.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.95
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,32.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,2.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.85
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,28.9
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,1.0
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G1-EMP-030,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.9
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CS-G2-EMP-030,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,30.3
+EMP-030,Karim Rahal,Customer Success,Support Specialist,CERT-EMP-030,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,3.0
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.57
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,28.5
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.78
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,28.3
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.84
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,27.8
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.99
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,25.1
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.94
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,27.4
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G1-EMP-031,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,5.0
+EMP-031,Salma Khalil,Customer Success,Support Specialist,CS-G2-EMP-031,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,26.0
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-06,4.6,4.66
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-06,30.0,28.6
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-07,4.6,4.75
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-07,30.0,27.6
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-08,4.6,4.54
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-08,30.0,28.3
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-09,4.6,4.66
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-09,30.0,30.7
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-10,4.6,4.88
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-10,30.0,29.9
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G1-EMP-032,CSAT score,مؤشر رضا العملاء,score,0.6,higher,CS-G1,2026-11,4.6,4.6
+EMP-032,Karim Nasser,Customer Success,CS Lead,CS-G2-EMP-032,First-response time,زمن الاستجابة الأولى,minutes,0.4,lower,CS-G2,2026-11,30.0,27.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,7.1
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,975900.0,875500.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,7.3
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,987600.0,852300.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,6.2
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,999300.0,896400.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,6.9
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,1011000.0,913500.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,7.3
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,1022700.0,852600.0
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G1-EMP-033,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,7.5
+EMP-033,Jana Zayed,Finance,Financial Analyst,FIN-G2-EMP-033,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,1034400.0,800500.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,7.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,918200.0,758200.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,7.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,929200.0,807500.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,7.3
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,940200.0,704000.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,7.3
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,951300.0,796800.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,7.6
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,962300.0,852700.0
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G1-EMP-034,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,7.8
+EMP-034,Reem Mansour,Finance,Financial Analyst,FIN-G2-EMP-034,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,973300.0,798200.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,5.4
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,943700.0,983000.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,6.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,955000.0,1015000.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,5.8
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,966300.0,967500.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,5.8
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,977600.0,982300.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,6.3
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,989000.0,978100.0
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G1-EMP-035,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,5.7
+EMP-035,Sami Zayed,Finance,Financial Analyst,FIN-G2-EMP-035,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,1000300.0,1037700.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,5.3
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,919900.0,1004700.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,5.4
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,930900.0,1061400.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,5.1
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,941900.0,1112900.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,5.2
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,953000.0,1055500.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,5.2
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,964000.0,1164200.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G1-EMP-036,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,5.0
+EMP-036,Fadi Farouk,Finance,Financial Analyst,FIN-G2-EMP-036,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,975000.0,1132900.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,6.7
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,749600.0,711500.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,6.6
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,758600.0,661300.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,5.7
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,767600.0,718900.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,5.9
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,776600.0,848300.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,6.1
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,785600.0,828500.0
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G1-EMP-037,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,5.5
+EMP-037,Faris Zayed,Finance,Accountant,FIN-G2-EMP-037,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,794600.0,819700.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,5.8
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,1114900.0,1125900.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,1.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,5.4
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,1128300.0,1097600.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,2.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,5.7
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,1141600.0,1292400.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,2.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,5.6
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,1155000.0,1252500.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,2.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,5.5
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,1168400.0,1271700.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,3.0
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G1-EMP-038,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,5.7
+EMP-038,Nadia Zayed,Finance,Accountant,FIN-G2-EMP-038,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,1181800.0,1269800.0
+EMP-038,Nadia Zayed,Finance,Accountant,CERT-EMP-038,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,2.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,5.8
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,746800.0,748700.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,5.5
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,755700.0,754000.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,6.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,764700.0,808200.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,6.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,773600.0,771900.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,6.1
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,782600.0,765500.0
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G1-EMP-039,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,5.9
+EMP-039,Adel Tamimi,Finance,Accountant,FIN-G2-EMP-039,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,791600.0,814700.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-06,6.0,6.5
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-06,1002900.0,931700.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-07,6.0,6.4
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-07,1015000.0,899700.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-08,6.0,6.6
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-08,1027000.0,934200.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-09,6.0,6.7
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-09,1039000.0,961000.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-10,6.0,6.8
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-10,1051100.0,995700.0
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G1-EMP-040,Days to monthly close,أيام الإقفال الشهري,days,0.6,lower,FIN-G1,2026-11,6.0,6.4
+EMP-040,Noura Barakat,Finance,Collections Specialist,FIN-G2-EMP-040,Receivables collected,الذمم المحصلة,SAR,0.4,higher,FIN-G2,2026-11,1063100.0,937700.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,82.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,96.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,98.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,99.3
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,100.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G1-EMP-041,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-041,Adel Nasser,Engineering,Software Engineer,ENG-G2-EMP-041,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,100.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,77.4
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,76.6
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,87.9
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,89.6
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,82.9
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G1-EMP-042,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-042,Lina Barakat,Engineering,Software Engineer,ENG-G2-EMP-042,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,88.2
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,79.2
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,85.8
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,91.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,88.5
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,96.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G1-EMP-043,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-043,Maya Darwish,Engineering,Software Engineer,ENG-G2-EMP-043,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,100.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,4.0,4.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,84.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,4.0,4.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,89.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,4.0,4.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,91.6
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,4.0,4.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,92.9
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,4.0,4.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,90.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G1-EMP-044,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,4.0,3.0
+EMP-044,Salma Aziz,Engineering,Software Engineer,ENG-G2-EMP-044,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,92.5
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,2.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,81.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,75.5
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,2.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,84.2
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,87.3
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,83.2
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G1-EMP-045,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-045,Tariq Barakat,Engineering,Senior Engineer,ENG-G2-EMP-045,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,98.7
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,3.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,93.7
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-06,2.0,1.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,94.9
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-07,2.0,2.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,96.1
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-08,2.0,2.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,4.0,4.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,100.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-09,2.0,1.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,4.0,5.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,100.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-10,2.0,2.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G1-EMP-046,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,4.0,5.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,ENG-G2-EMP-046,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,100.0
+EMP-046,Noura Hamdan,Engineering,Senior Engineer,CERT-EMP-046,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,93.1
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,97.1
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,100.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,91.7
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,100.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G1-EMP-047,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-047,Salma Qasim,Engineering,Senior Engineer,ENG-G2-EMP-047,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,100.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-06,3.0,2.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-06,95.0,80.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-07,3.0,3.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-07,95.0,79.7
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-08,3.0,3.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-08,95.0,94.2
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-09,3.0,3.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-09,95.0,90.6
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-10,3.0,3.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-10,95.0,84.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G1-EMP-048,Roadmap features shipped,المزايا المطلقة,features,0.6,higher,ENG-G1,2026-11,3.0,3.0
+EMP-048,Jana Tamimi,Engineering,Site Reliability Engineer,ENG-G2-EMP-048,Incidents resolved within SLA,الأعطال المحلولة ضمن المستوى,%,0.4,higher,ENG-G2,2026-11,95.0,96.6

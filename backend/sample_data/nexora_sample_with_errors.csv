@@ -1,0 +1,16 @@
+employee_id,Full Name,Dept,job_title,goal_code,goal_name,goal_name_ar,unit,weight,direction,department_goal_code,Month,الهدف,Achieved
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G1-EMP-001,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,491400.0,436900.0
+EMP-001,Noura Aziz,Sales,Account Executive,SAL-G2-EMP-001,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1404100.0,
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G1-EMP-002,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,abc,346200.0
+EMP-002,Omar Farouk,Sales,Account Executive,SAL-G2-EMP-002,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,Nov-2026x,1070100.0,972500.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G1-EMP-003,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,-50,615200.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1202400.0,1684600.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G1-EMP-004,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,504300.0,629400.0
+EMP-004,Adel Saleh,Sales,Account Executive,SAL-G2-EMP-004,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1440800.0,1682600.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G1-EMP-005,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,507200.0,485400.0
+EMP-005,Reem Khalil,Sales,Senior Account Executive,SAL-G2-EMP-005,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1449000.0,1436900.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G1-EMP-006,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,449200.0,481000.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,SAL-G2-EMP-006,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1283400.0,1365100.0
+EMP-006,Yousef Khalil,Sales,Senior Account Executive,CERT-EMP-006,Complete professional certification modules,إكمال وحدات الشهادة المهنية,modules,0.2,higher,,2026-11,2.0,1.0
+EMP-007,Layla Yassin,Sales,Senior Account Executive,SAL-G1-EMP-007,Closed new-business revenue,إيرادات الأعمال الجديدة المغلقة,SAR,0.6,higher,SAL-G1,2026-11,384400.0,397400.0
+EMP-003,Lina Mansour,Sales,Account Executive,SAL-G2-EMP-003,Qualified pipeline generated,خط المبيعات المؤهل,SAR,0.4,higher,SAL-G2,2026-11,1202400.0,1684600.0
