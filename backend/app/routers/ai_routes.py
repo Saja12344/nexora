@@ -88,7 +88,8 @@ def status(user: User = Depends(current_user)):
         reason = ("forced by NEXORA_AI_FORCE_DEMO" if settings.ai_force_demo
                   else "no AI provider key is set (ANTHROPIC_API_KEY, GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY)")
     return {"mode": "live" if settings.ai_live else "demo", "provider": settings.ai_provider if settings.ai_live else None,
-            "model": settings.ai_model if settings.ai_live else None, "reason": reason, "usage": quota.status(user.id)}
+            "model": settings.ai_model if settings.ai_live else None, "reason": reason, "usage": quota.status(user.id),
+            "last_error": analyst.last_error if user.role == "lead" else None}
 
 
 @router.post("/ask")

@@ -82,8 +82,14 @@ def _create(client: Any, **kwargs) -> Any:
     return client.messages.create(**kwargs)
 
 
+# Last provider failure (status + short message, never the key) for the lead's status view.
+last_error: dict | None = None
+
+
 def _provider_error(exc: ProviderError) -> AIUnavailable:
+    global last_error
     log.warning("AI provider error %s: %s", exc.status, str(exc)[:300])
+    last_error = {"status": exc.status, "detail": " ".join(str(exc).split())[:300]}
     body = str(exc).lower()
     if exc.status in (401, 403) or (exc.status == 400 and ("api key" in body or "api_key" in body)):
         return AIUnavailable("The AI provider rejected the configured API key.")
