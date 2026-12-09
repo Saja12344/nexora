@@ -448,7 +448,9 @@ a.feed__text:hover { text-decoration: underline; }
   .brand { padding-block-end: 10px; }
   .sidebar__foot { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block-start: 10px; }
   .board { grid-template-columns: minmax(0, 1fr); }
-  .login { grid-template-columns: 1fr; }
+  .login { grid-template-columns: minmax(0, 1fr); }
+  .login__editorial, .login__form { min-inline-size: 0; padding-inline: 24px; }
+  .login__word { font-size: clamp(56px, 18vw, 96px); }
   .login__points { grid-template-columns: 1fr; }
   .taskform__row { grid-template-columns: 1fr; }
 }
