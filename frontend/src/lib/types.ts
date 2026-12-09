@@ -127,7 +127,9 @@ export interface RiskGoal {
   status: Status | null;
   reasons: string[];
   employee: string | null;
+  employee_id?: number | null;
   department: string | null;
+  department_id?: number | null;
   unit?: string;
 }
 

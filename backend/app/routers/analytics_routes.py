@@ -49,11 +49,15 @@ def dashboard(period: str | None = PeriodQ, a: Analytics = Depends(scoped_analyt
 def employees(period: str | None = PeriodQ, department_id: int | None = None, status: str | None = None,
               search: str | None = Query(None, max_length=80), a: Analytics = Depends(scoped_analytics),
               scope: Scope = Depends(user_scope)):
-    if status and status not in STATUSES:
-        raise HTTPException(422, f"status must be one of {STATUSES}")
+    wanted = [s.strip() for s in status.split(",") if s.strip()] if status else []
+    if any(s not in STATUSES for s in wanted):
+        raise HTTPException(422, f"status must be one or more (comma-separated) of {STATUSES}")
     p = check_period(a, period)
     dept = resolve_department_filter(scope, department_id)
-    return {"period": p, "employees": a.employees(p, dept, status, search)}
+    rows = a.employees(p, dept, None, search)
+    if wanted:
+        rows = [e for e in rows if e["status"] in wanted]
+    return {"period": p, "employees": rows}
 
 
 @router.get("/employees/{employee_id}")
@@ -69,6 +73,34 @@ def departments(period: str | None = PeriodQ, compare_to: str | None = PeriodQ, 
     p = check_period(a, period)
     q = check_period(a, compare_to) if compare_to else None
     return {"period": p, "departments": a.departments(p, q), "comparison": a.compare_periods(p, q)}
+
+
+@router.get("/departments/{department_id}")
+def department_profile(department_id: int, period: str | None = PeriodQ, a: Analytics = Depends(scoped_analytics),
+                       scope: Scope = Depends(user_scope)):
+    """Everything needed for one department's detail page, computed by the analytics engine."""
+    resolve_department_filter(scope, department_id)
+    p = check_period(a, period)
+    rows = a.departments(p, None) if p else []
+    row = next((d for d in rows if d["department_id"] == department_id), None)
+    if row is None:
+        raise HTTPException(404, "Department not found")
+    name = row["name"]
+    trend = [{"period": s["period"], "department": s.get(name), "organization": s.get("organization")}
+             for s in a.trends()["series"]]
+    employees = sorted((e for e in a.employees(p) if e["department_id"] == department_id),
+                       key=lambda e: (e["score"] is None, -(e["score"] or 0)))
+    status_counts = {s: sum(1 for e in employees if e["status"] == s) for s in STATUSES}
+    return {
+        "period": p,
+        "department": row,
+        "departments_count": len(rows),
+        "trend": trend,
+        "employees": employees,
+        "status_distribution": status_counts,
+        "at_risk_goals": [g for g in a.at_risk_goals(p) if g.get("department_id") == department_id],
+        "anomalies": [x for x in a.anomalies(p) if x.get("department") == name],
+    }
 
 
 @router.get("/departments/{department_id}/contributions")

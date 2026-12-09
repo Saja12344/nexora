@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useApp } from "../lib/app";
 import { periodLabel } from "../lib/format";
 import type { TKey } from "../lib/i18n";
+import { GlobalEmployeeDrawer } from "./EmployeeDrawer";
 import { ModeBadge } from "./ui";
 
 const NAV: { section: TKey; items: { to: string; key: TKey; roles?: string[] }[] }[] = [
@@ -35,7 +36,7 @@ const PERIOD_PAGES = ["/", "/employees", "/departments", "/alignment", "/analyst
 export function Layout() {
   const { user, t, lang, setLang, logout, meta, period, setPeriod } = useApp();
   const loc = useLocation();
-  const showPeriod = PERIOD_PAGES.includes(loc.pathname) && (meta?.periods.length ?? 0) > 0;
+  const showPeriod = (PERIOD_PAGES.includes(loc.pathname) || loc.pathname.startsWith("/departments/")) && (meta?.periods.length ?? 0) > 0;
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -98,6 +99,7 @@ export function Layout() {
         </div>
         <main className="content">
           <Outlet />
+          <GlobalEmployeeDrawer />
         </main>
       </div>
     </div>

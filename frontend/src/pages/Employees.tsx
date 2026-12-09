@@ -1,18 +1,29 @@
 import { useEffect, useState } from "react";
-import { Sparkline, TrendChart } from "../components/charts";
-import { Delta, Drawer, EmptyState, ErrorState, Loading, NoData, ScoreBar, StatusPill } from "../components/ui";
+import { useSearchParams } from "react-router-dom";
+import { useOpenEmployee } from "../components/EmployeeDrawer";
+import { Delta, EmptyState, ErrorState, Loading, NoData, ScoreBar, StatusPill } from "../components/ui";
 import { api } from "../lib/api";
 import { useApp, useAsync } from "../lib/app";
-import { num, pct, periodLabel } from "../lib/format";
-import type { EmployeeDetail, EmployeeRow } from "../lib/types";
+import { pct, periodLabel } from "../lib/format";
+import type { EmployeeRow } from "../lib/types";
 
 export default function EmployeesPage() {
   const { t, period, meta, status: statusLabel, deptName, lang } = useApp();
-  const [dept, setDept] = useState<string>("");
-  const [status, setStatus] = useState<string>("");
+  const [params, setParams] = useSearchParams();
+  const [dept, setDept] = useState<string>(params.get("department") ?? "");
+  const [status, setStatus] = useState<string>(params.get("status") ?? "");
+  const openEmployee = useOpenEmployee();
+  const setSelected = (id: number) => openEmployee(id);
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
-  const [selected, setSelected] = useState<number | null>(null);
+
+  useEffect(() => {
+    const next = new URLSearchParams(params);
+    if (dept) next.set("department", dept); else next.delete("department");
+    if (status) next.set("status", status); else next.delete("status");
+    if (next.toString() !== params.toString()) setParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dept, status]);
 
   useEffect(() => {
     const h = setTimeout(() => setQ(search.trim()), 250);
@@ -54,6 +65,8 @@ export default function EmployeesPage() {
           <span>{t("status")}</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">{t("all_statuses")}</option>
+            <option value="Exceeded,Achieved">{t("met_target")}</option>
+            <option value="At Risk,Below Target">{t("need_attention")}</option>
             {meta?.statuses.map((s) => (
               <option key={s} value={s}>
                 {statusLabel(s)}
@@ -117,79 +130,6 @@ export default function EmployeesPage() {
           </table>
         </div>
       )}
-      <EmployeeDrawer id={selected} onClose={() => setSelected(null)} />
     </div>
-  );
-}
-
-function EmployeeDrawer({ id, onClose }: { id: number | null; onClose: () => void }) {
-  const { t, period, lang } = useApp();
-  const { data, error, loading } = useAsync(
-    () => (id ? api.get<EmployeeDetail>(`/api/employees/${id}`, { period }) : Promise.resolve(null)),
-    [id, period],
-  );
-  return (
-    <Drawer open={id !== null} onClose={onClose} title={t("employee")}>
-      {error ? (
-        <ErrorState message={error} />
-      ) : loading || !data ? (
-        <Loading rows={6} />
-      ) : (
-        <div className="detail">
-          <div className="detail__head">
-            <div>
-              <h2>{data.name}</h2>
-              <div className="muted">
-                <span className="mono">{data.code}</span> · {data.job_title} · {data.department}
-              </div>
-            </div>
-            <div className="detail__score">
-              <div className="kpi__value">{pct(data.score)}</div>
-              <StatusPill status={data.status} />
-            </div>
-          </div>
-          <div className="eyebrow">{t("history")}</div>
-          <TrendChart series={data.history.map((h) => ({ period: h.period, score: h.score }))} lines={[{ key: "score", label: t("score") }]} height={200} />
-          <div className="eyebrow">
-            {t("goals")} · {periodLabel(data.period, lang)}
-          </div>
-          <table className="table table--compact">
-            <thead>
-              <tr>
-                <th>{t("goal")}</th>
-                <th className="num">{t("target")}</th>
-                <th className="num">{t("actual")}</th>
-                <th className="num">{t("achievement")}</th>
-                <th>{t("status")}</th>
-                <th aria-hidden />
-              </tr>
-            </thead>
-            <tbody>
-              {data.goals.map((g) => (
-                <tr key={g.goal_id}>
-                  <td>
-                    <strong>{lang === "ar" && g.title_ar ? g.title_ar : g.title}</strong>
-                    <div className="muted small">
-                      {t("weight")} {g.weight} · {g.unit}
-                      {g.direction === "lower" ? ` · ${t("lower_better")}` : ""} ·{" "}
-                      {g.parent_goal ? `${t("contributes_to")}: ${g.parent_goal}` : <span className="text-accent">{t("unaligned")}</span>}
-                    </div>
-                  </td>
-                  <td className="num mono">{num(g.target)}</td>
-                  <td className="num mono">{num(g.actual)}</td>
-                  <td className="num mono strong">{pct(g.achievement)}</td>
-                  <td>
-                    <StatusPill status={g.status} />
-                  </td>
-                  <td>
-                    <Sparkline values={g.history.map((h) => h.achievement)} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </Drawer>
   );
 }

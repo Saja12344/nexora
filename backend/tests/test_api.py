@@ -99,3 +99,28 @@ def test_report_generation_and_pdf(client, tokens):
         assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
     # A manager cannot open an organization-wide report
     assert client.get(f"/api/reports/{rep['id']}", headers=auth(tokens["sales.manager"])).status_code == 404
+
+
+def test_department_profile(client, tokens):
+    h = auth(tokens["executive"])
+    r = client.get("/api/departments/2", headers=h)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["department"]["name"] == "Marketing"
+    assert d["employees"] and all(e["department_id"] == 2 for e in d["employees"])
+    assert sum(d["status_distribution"].values()) == len([e for e in d["employees"] if e["status"]])
+    assert len(d["trend"]) == 6 and all("department" in t for t in d["trend"])
+    assert all(g["department_id"] == 2 for g in d["at_risk_goals"])
+    # Managers only see their own department
+    assert client.get("/api/departments/2", headers=auth(tokens["sales.manager"])).status_code == 403
+    assert client.get("/api/departments/1", headers=auth(tokens["sales.manager"])).status_code == 200
+    assert client.get("/api/departments/999", headers=h).status_code == 404
+
+
+def test_employee_multi_status_filter(client, tokens):
+    h = auth(tokens["executive"])
+    both = client.get("/api/employees", headers=h, params={"status": "At Risk,Below Target"}).json()["employees"]
+    risk = client.get("/api/employees", headers=h, params={"status": "At Risk"}).json()["employees"]
+    below = client.get("/api/employees", headers=h, params={"status": "Below Target"}).json()["employees"]
+    assert len(both) == len(risk) + len(below) > 0
+    assert client.get("/api/employees", headers=h, params={"status": "Nope"}).status_code == 422

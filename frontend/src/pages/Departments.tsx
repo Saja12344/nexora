@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { DeptBars } from "../components/charts";
+import { useOpenEmployee } from "../components/EmployeeDrawer";
 import { Delta, ErrorState, Kpi, Loading, NoData, ScoreBar, Section, StatusPill } from "../components/ui";
 import { api } from "../lib/api";
 import { useApp, useAsync } from "../lib/app";
@@ -33,14 +35,12 @@ interface Contribution {
 export default function DepartmentsPage() {
   const { t, period, meta, lang, deptName } = useApp();
   const [compare, setCompare] = useState<string>("");
-  const [selected, setSelected] = useState<number | null>(null);
+  const navigate = useNavigate();
+  const open = (id: number) => navigate(`/departments/${id}`);
   const { data, error, loading, reload } = useAsync(
     () => api.get<DeptResponse>("/api/departments", { period, compare_to: compare }),
     [period, compare],
   );
-  useEffect(() => {
-    if (data && selected === null && data.departments.length) setSelected(data.departments[data.departments.length - 1].department_id);
-  }, [data, selected]);
 
   if (meta && !meta.periods.length) return <NoData />;
   if (error) return <ErrorState message={error} onRetry={reload} />;
@@ -83,10 +83,10 @@ export default function DepartmentsPage() {
       ) : null}
 
       <div className="grid grid--1-1">
-        <Section index="01" title={t("dept_comparison")}>
-          <DeptBars rows={data.departments.map((d) => ({ name: deptName(d.name, d.name_ar), score: d.score, compare: d.compare_score }))} />
+        <Section title={t("dept_comparison")} hint={t("hint_depts")}>
+          <DeptBars rows={data.departments.map((d) => ({ id: d.department_id, name: deptName(d.name, d.name_ar), score: d.score, compare: d.compare_score }))} onSelect={open} />
         </Section>
-        <Section index="02" title={t("rank")}>
+        <Section title={t("rank")} hint={t("hint_depts")}>
           <table className="table table--interactive">
             <thead>
               <tr>
@@ -101,7 +101,7 @@ export default function DepartmentsPage() {
             </thead>
             <tbody>
               {data.departments.map((d) => (
-                <tr key={d.department_id} className={selected === d.department_id ? "is-selected" : ""} onClick={() => setSelected(d.department_id)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setSelected(d.department_id)}>
+                <tr key={d.department_id} onClick={() => open(d.department_id)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && open(d.department_id)}>
                   <td className="num mono">{d.rank}</td>
                   <td>
                     <strong>{deptName(d.name, d.name_ar)}</strong>
@@ -119,16 +119,16 @@ export default function DepartmentsPage() {
         </Section>
       </div>
 
-      {selected !== null ? <Contributions deptId={selected} dept={data.departments.find((d) => d.department_id === selected)} /> : <p className="muted">{t("select_department")}</p>}
     </div>
   );
 }
 
-function Contributions({ deptId, dept }: { deptId: number; dept?: DepartmentRow }) {
+export function Contributions({ deptId, dept }: { deptId: number; dept?: DepartmentRow }) {
   const { t, period, lang, deptName } = useApp();
+  const openEmployee = useOpenEmployee();
   const { data, error, loading } = useAsync(() => api.get<{ goals: Contribution[] }>(`/api/departments/${deptId}/contributions`, { period }), [deptId, period]);
   return (
-    <Section index="03" title={`${t("contributions")} — ${dept ? deptName(dept.name, dept.name_ar) : ""}`}>
+    <Section title={`${t("contributions")} — ${dept ? deptName(dept.name, dept.name_ar) : ""}`}>
       {error ? (
         <ErrorState message={error} />
       ) : loading || !data ? (
@@ -160,7 +160,7 @@ function Contributions({ deptId, dept }: { deptId: number; dept?: DepartmentRow 
                 </thead>
                 <tbody>
                   {g.contributors.map((c) => (
-                    <tr key={c.employee_id}>
+                    <tr key={c.employee_id} className="is-clickable" onClick={() => openEmployee(c.employee_id)}>
                       <td>{c.employee}</td>
                       <td className="num mono">{num(c.actual)} / {num(c.target)}</td>
                       <td className="num mono">{pct(c.share_of_actual_pct ?? c.weight_share_pct, 0)}</td>

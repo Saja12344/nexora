@@ -7,6 +7,7 @@ import AdminPage from "./pages/Admin";
 import AlignmentPage from "./pages/Alignment";
 import AnalystPage from "./pages/Analyst";
 import DepartmentsPage from "./pages/Departments";
+import DepartmentDetailPage from "./pages/DepartmentDetail";
 import EmployeesPage from "./pages/Employees";
 import ImportPage from "./pages/Import";
 import LoginPage from "./pages/Login";
@@ -25,6 +26,7 @@ function Routed() {
         <Route index element={<OverviewPage />} />
         <Route path="employees" element={<EmployeesPage />} />
         <Route path="departments" element={<DepartmentsPage />} />
+        <Route path="departments/:id" element={<DepartmentDetailPage />} />
         <Route path="alignment" element={<AlignmentPage />} />
         <Route path="analyst" element={<AnalystPage />} />
         <Route path="reports" element={<ReportsPage />} />

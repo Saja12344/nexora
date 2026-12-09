@@ -38,14 +38,17 @@ export function Delta({ value, unit }: { value: number | null | undefined; unit?
   );
 }
 
-export function Section({ index, title, aside, children, className = "" }: { index?: string; title: string; aside?: ReactNode; children: ReactNode; className?: string }) {
+export function Section({ index, title, hint, aside, children, className = "", id }: { index?: string; title: string; hint?: string; aside?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section className={`section ${className}`}>
+    <section className={`section ${className}`} id={id}>
       <header className="section__head">
-        <h2>
-          {index ? <span className="section__idx">{index}</span> : null}
-          {title}
-        </h2>
+        <div>
+          <h2>
+            {index ? <span className="section__idx">{index}</span> : null}
+            {title}
+          </h2>
+          {hint ? <p className="section__hint">{hint}</p> : null}
+        </div>
         {aside ? <div className="section__aside">{aside}</div> : null}
       </header>
       {children}
@@ -53,13 +56,28 @@ export function Section({ index, title, aside, children, className = "" }: { ind
   );
 }
 
-export function Kpi({ label, value, sub, accent = false }: { label: string; value: ReactNode; sub?: ReactNode; accent?: boolean }) {
-  return (
-    <div className={`kpi ${accent ? "kpi--accent" : ""}`}>
+export function Kpi({ label, value, sub, accent = false, to }: { label: string; value: ReactNode; sub?: ReactNode; accent?: boolean; to?: string }) {
+  const body = (
+    <>
       <div className="kpi__label">{label}</div>
       <div className="kpi__value">{value}</div>
       {sub ? <div className="kpi__sub">{sub}</div> : null}
-    </div>
+      {to ? <span className="kpi__go" aria-hidden>→</span> : null}
+    </>
+  );
+  const cls = `kpi ${accent ? "kpi--accent" : ""} ${to ? "kpi--link" : ""}`;
+  if (to?.startsWith("#"))
+    return (
+      <a href={to} className={cls} onClick={(e) => { e.preventDefault(); document.getElementById(to.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+        {body}
+      </a>
+    );
+  return to ? (
+    <Link to={to} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
