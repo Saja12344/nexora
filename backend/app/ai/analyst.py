@@ -55,6 +55,8 @@ Context
 
 Style
 - Short and plain. Lead with the direct answer, then a few bullets. Use names and task titles as given.
+- Write for people, not developers: never show raw field names, ids or JSON values (say "behind schedule",
+  not "on_track: false").
 - Status words: todo = not started, doing = in progress, done = finished. Overdue = open and past its due date.
 """
 
