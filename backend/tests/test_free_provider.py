@@ -118,3 +118,11 @@ def test_provider_429_and_server_limit_fall_back_to_demo(client, tokens, compat)
     r = client.get("/api/ai/insights?lang=en", headers=auth(tokens["lead"]))
     assert r.status_code == 200 and r.json()["mode"] == "demo" and r.json()["limited"]
     assert all(i["title"] for i in r.json()["insights"])
+
+
+def test_grounding_accepts_worded_dates_from_the_data_only():
+    from app.ai.grounding import check_grounding
+    ev = [{"end_date": "2027-01-18", "remaining": 16}]
+    assert check_grounding("الموعد (18 يناير 2027) وباقي 16 مهمة", ev)["grounded"]
+    assert check_grounding("Deadline: January 18, 2027.", ev)["grounded"]
+    assert check_grounding("الموعد 19 يناير 2027", ev)["unverified"] == ["19", "2027"]
