@@ -241,7 +241,7 @@ html[dir="rtl"] .suggestion { padding: 16px 0 16px 12px; }
 .thinking__dots i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes blink { 50% { opacity: 0.2; } }
 .composer { position: sticky; inset-block-end: 0; display: flex; gap: 0; padding-block: 14px; background: var(--bg); border-block-start: 1px solid var(--rule); }
-.composer input { flex: 1; min-block-size: 48px; font-size: 15px; border-color: var(--ink); border-inline-end: 0; }
+.composer input { flex: 1; min-inline-size: 0; min-block-size: 48px; font-size: 15px; border-color: var(--ink); border-inline-end: 0; }
 .composer .btn { min-block-size: 48px; padding: 0 28px; }
 /* ---------------------------------------------------------------- login */
 .login { display: grid; grid-template-columns: 1.25fr 1fr; min-block-size: 100vh; }
@@ -437,6 +437,9 @@ a.feed__text:hover { text-decoration: underline; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .main, .content, .sidebar { min-inline-size: 0; }
   .page__head { flex-wrap: wrap; gap: 12px; }
+  /* 16px stops iOS Safari from zooming in when a field gets focus */
+  input, select, textarea, .composer input { font-size: 16px; }
+  .composer .btn { padding: 0 18px; }
   .sidebar { position: static; block-size: auto; border-inline-end: 0; border-block-end: 1px solid var(--rule); padding: 14px 18px; }
   nav { display: flex; overflow-x: auto; gap: 18px; padding-block: 10px 4px; }
   .nav__group { display: flex; gap: 4px; margin: 0; align-items: center; }

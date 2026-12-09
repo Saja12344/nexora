@@ -104,6 +104,9 @@ class Settings:
                                     or PRESETS.get(_pick_provider(), {}).get("base_url"))
     ai_model: str = field(default_factory=lambda: os.getenv("NEXORA_AI_MODEL")
                           or PRESETS.get(_pick_provider(), {}).get("model") or "claude-opus-5-5")
+    # Backup models tried in order when the main one is overloaded or unavailable (comma-separated).
+    ai_model_fallbacks: list[str] = field(default_factory=lambda: [
+        m.strip() for m in os.getenv("NEXORA_AI_MODEL_FALLBACKS", "").split(",") if m.strip()])
     ai_effort: str = field(default_factory=lambda: os.getenv("NEXORA_AI_EFFORT", "medium"))
     ai_use_fallbacks: bool = field(default_factory=lambda: _bool("NEXORA_AI_FALLBACKS", True))
     # Output cap per call for OpenAI-compatible (free-tier) providers: keeps each call inside

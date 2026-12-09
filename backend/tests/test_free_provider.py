@@ -25,6 +25,7 @@ def compat(monkeypatch):
     monkeypatch.setattr(settings.__class__, "ai_key_present", property(lambda self: True))
     monkeypatch.setattr(analyst, "_client", lambda: providers.OpenAICompatClient("https://example.invalid/v1", "k"))
     monkeypatch.setattr(providers.OpenAICompatClient, "_post", fake_post)
+    monkeypatch.setattr(providers.OpenAICompatClient, "RETRY_DELAYS", (0, 0))
     coach._insight_cache.clear()
     quota.reset()
     saved = (quota.limits.user_daily, quota.limits.daily_requests, quota.limits.minute_requests)
@@ -103,7 +104,7 @@ def test_user_daily_limit_falls_back_to_demo(client, tokens, compat):
 
 def test_provider_429_and_server_limit_fall_back_to_demo(client, tokens, compat):
     _, replies = compat
-    replies.append(providers.ProviderError(429, "quota"))
+    replies += [providers.ProviderError(429, "quota")] * 3  # first try + 2 retries
     r = client.post("/api/ai/suggest-task", json={"title": "Write the FAQ page", "lang": "en"},
                     headers=auth(tokens["lead"]))
     assert r.status_code == 200 and r.json()["mode"] == "demo" and r.json()["limited"]
@@ -126,3 +127,13 @@ def test_grounding_accepts_worded_dates_from_the_data_only():
     assert check_grounding("الموعد (18 يناير 2027) وباقي 16 مهمة", ev)["grounded"]
     assert check_grounding("Deadline: January 18, 2027.", ev)["grounded"]
     assert check_grounding("الموعد 19 يناير 2027", ev)["unverified"] == ["19", "2027"]
+
+
+def test_retries_overload_then_uses_fallback_model(client, tokens, compat, monkeypatch):
+    sent, replies = compat
+    monkeypatch.setattr(settings.__class__, "ai_model_fallbacks", property(lambda self: ["backup-model"]), raising=False)
+    busy = providers.ProviderError(503, "high demand")
+    replies += [busy, busy, busy, _msg(json.dumps({"category": "writing", "owner": None, "milestone": None, "reason": "ok"}))]
+    r = client.post("/api/ai/suggest-task", json={"title": "Write the FAQ page", "lang": "en"}, headers=auth(tokens["lead"]))
+    assert r.json()["mode"] == "live"
+    assert [p["model"] for p in sent] == [settings.ai_model] * 3 + ["backup-model"]

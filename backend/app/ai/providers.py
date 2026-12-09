@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 from types import SimpleNamespace
 from typing import Any
 
@@ -110,7 +111,14 @@ def from_openai(data: dict, structured: bool) -> SimpleNamespace:
                            usage=data.get("usage"))
 
 
+RETRY_STATUS = {429, 500, 502, 503, 504}
+FALLBACK_STATUS = {404, 429, 500, 502, 503, 504}
+
+
 class OpenAICompatClient:
+    # Waits between attempts on temporary errors (free tiers return 503 "high demand" and 429 often).
+    RETRY_DELAYS: tuple[float, ...] = (1.5, 3.0)
+
     def __init__(self, base_url: str, api_key: str, timeout: float = 60):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
@@ -124,6 +132,28 @@ class OpenAICompatClient:
         if r.status_code >= 400:
             raise ProviderError(r.status_code, r.text[:500])
         return r.json()
+
+    def _send(self, payload: dict) -> dict:
+        """POST with retries on temporary errors, then the same request on each fallback model."""
+        models = [payload["model"], *[m for m in settings.ai_model_fallbacks if m != payload["model"]]]
+        last: ProviderError | None = None
+        for i, model in enumerate(models):
+            body = {**payload, "model": model}
+            for attempt in range(len(self.RETRY_DELAYS) + 1):
+                try:
+                    return self._post(body)
+                except ProviderError as exc:
+                    last = exc
+                    temporary = exc.status is None or exc.status in RETRY_STATUS
+                    if not temporary or attempt == len(self.RETRY_DELAYS):
+                        break
+                    log.info("Provider %s on %s; retrying", exc.status, model)
+                    time.sleep(self.RETRY_DELAYS[attempt])
+            if last is None or last.status not in FALLBACK_STATUS or i == len(models) - 1:
+                break
+            log.info("Model %s unavailable (%s); trying %s", model, last.status, models[i + 1])
+        assert last is not None
+        raise last
 
     def create(self, *, model: str, max_tokens: int, messages: list[dict], system: str | None = None,
                tools: list[dict] | None = None, output_config: dict | None = None, **_: Any) -> SimpleNamespace:
@@ -142,12 +172,12 @@ class OpenAICompatClient:
             payload["response_format"] = {"type": "json_schema",
                                           "json_schema": {"name": "result", "schema": fmt["schema"], "strict": False}}
         try:
-            data = self._post(payload)
+            data = self._send(payload)
         except ProviderError as exc:
             if not (fmt and exc.status == 400):
                 raise
             # Some models reject json_schema (or parts of it); plain JSON mode is widely supported.
             log.info("Provider rejected json_schema; retrying with json_object")
             payload["response_format"] = {"type": "json_object"}
-            data = self._post(payload)
+            data = self._send(payload)
         return from_openai(data, structured=bool(fmt))
