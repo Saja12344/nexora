@@ -84,7 +84,12 @@ def _call(client: anthropic.Anthropic, **kwargs) -> Any:
         raise AIUnavailable("The AI provider is rate limiting requests. Please try again shortly.") from None
     except anthropic.BadRequestError as exc:
         log.warning("AI bad request: %s", exc)
-        raise AIUnavailable("The AI request was rejected by the provider.") from None
+        if "credit balance" in str(exc).lower():
+            raise AIUnavailable(
+                "The Anthropic account has no API credit. Add credit in the Claude Console "
+                "(Settings → Billing), or remove ANTHROPIC_API_KEY to use demo mode."
+            ) from None
+        raise AIUnavailable("The AI request was rejected by the provider. See the server log for details.") from None
     except anthropic.APIStatusError as exc:
         log.warning("AI API error %s", exc.status_code)
         raise AIUnavailable("The AI provider returned an error. Please try again.") from None
