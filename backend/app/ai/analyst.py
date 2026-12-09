@@ -15,7 +15,7 @@ import anthropic
 from sqlalchemy.orm import Session
 
 from ..config import settings
-from . import demo
+from . import coach, demo
 from .grounding import check_grounding
 from .tools import TOOL_DEFINITIONS, TeamToolbox, to_json
 
@@ -36,9 +36,21 @@ Numbers and facts
 - Only mention tasks, people and dates that appear in tool results. Never invent tasks, reasons or
   personal circumstances. If the data does not show why something is late, say so.
 
-Recommendations
-- Suggestions (e.g. who could take an unassigned task) must follow from the data, such as current
-  workload or the areas a person already works in. Present them as suggestions for the lead to decide.
+Timeline and goal
+- The team works toward one programme goal with a fixed end date and milestones. Use get_timeline for
+  "will we make it", "how much is left", milestones and deadlines.
+
+Recommendations and how-to advice
+- Suggestions about people (e.g. who could take a task) must follow from the data: current workload or
+  the areas a person already works in. Present them as suggestions for the lead to decide.
+- Use get_risks before advising on priorities or "what should we do".
+- When asked how to approach or solve a task, call get_task, then give concrete steps from good delivery
+  practice for that kind of work, tied to the task's context (deadline, milestone, dependencies). These
+  steps are your suggestions: do not attach invented estimates or numbers to them.
+
+Context
+- The first line of the user's message says which page and task they are looking at. "This task" or
+  "it" refers to that task.
 
 Style
 - Short and plain. Lead with the direct answer, then a few bullets. Use names and task titles as given.
@@ -91,17 +103,27 @@ def _text(response: Any) -> str:
     return "\n".join(b.text for b in response.content if getattr(b, "type", None) == "text").strip()
 
 
-def _context_note(user_name: str, lang: str) -> str:
+PAGES = {"home": "the home overview", "tasks": "the task board", "team": "the team page",
+         "assistant": "the assistant page", "timeline": "the goal & milestones page"}
+
+
+def _context_note(user_name: str, lang: str, context: dict | None = None) -> str:
     lang_line = ("Respond in Modern Standard Arabic. Keep names and task titles as given."
                  if lang == "ar" else "Respond in English. Keep names and task titles as given.")
-    return f"Context: the person asking is {user_name}. {lang_line}"
+    ctx = context or {}
+    where = PAGES.get(str(ctx.get("page")), "the app")
+    task = ctx.get("task")
+    task_line = f' They have task #{task["id"]} “{task["title"]}” open.' if task else ""
+    return f"Context: the person asking is {user_name}, looking at {where}.{task_line} {lang_line}"
 
 
-def ask(db: Session, question: str, history: list[dict], lang: str, user_name: str) -> dict:
+def ask(db: Session, question: str, history: list[dict], lang: str, user_name: str,
+        context: dict | None = None) -> dict:
     """Answer a natural-language question about the team. Returns answer, mode, evidence and grounding."""
     toolbox = TeamToolbox(db)
+    context = _resolve_context(db, context)
     if not settings.ai_live:
-        return demo.answer(toolbox, question, lang)
+        return demo.answer(toolbox, question, lang, context)
 
     client = _client()
     messages: list[dict] = []
@@ -113,7 +135,7 @@ def ask(db: Session, question: str, history: list[dict], lang: str, user_name: s
         messages.pop(0)
     if messages and messages[-1]["role"] == "user":
         messages.pop()
-    messages.append({"role": "user", "content": f"{_context_note(user_name, lang)}\n\nQuestion: {question}"})
+    messages.append({"role": "user", "content": f"{_context_note(user_name, lang, context)}\n\nQuestion: {question}"})
 
     evidence: list[dict] = []
     response = None
@@ -141,7 +163,23 @@ def ask(db: Session, question: str, history: list[dict], lang: str, user_name: s
     answer = _text(response) if response is not None else ""
     if response is not None and response.stop_reason == "max_tokens":
         answer += "\n\n_(Answer truncated.)_"
-    return _result("live", answer or "No answer was produced.", evidence, response)
+    result = _result("live", answer or "No answer was produced.", evidence, response)
+    result["follow_ups"] = coach.follow_ups(demo.detect_intent(question), lang, bool(context.get("task")))
+    return result
+
+
+def _resolve_context(db: Session, context: dict | None) -> dict:
+    """Keep only what we can verify: a known page name and a task that exists."""
+    from ..models import Task
+
+    ctx = dict(context or {})
+    out: dict = {"page": ctx.get("page") if ctx.get("page") in PAGES else None, "task": None}
+    tid = ctx.get("task_id")
+    if isinstance(tid, int):
+        t = db.get(Task, tid)
+        if t:
+            out["task"] = {"id": t.id, "title": t.title}
+    return out
 
 
 def _result(mode: str, answer: str, evidence: list[dict], response: Any | None) -> dict:

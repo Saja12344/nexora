@@ -17,3 +17,19 @@ export const useDataVersion = () =>
     },
     () => version,
   );
+
+/** Whether the floating assistant panel is open (any component can open it). */
+let assistantOpen = false;
+const aListeners = new Set<() => void>();
+export const setAssistantOpen = (v: boolean) => {
+  assistantOpen = v;
+  aListeners.forEach((l) => l());
+};
+export const useAssistantOpen = () =>
+  useSyncExternalStore(
+    (l) => {
+      aListeners.add(l);
+      return () => aListeners.delete(l);
+    },
+    () => assistantOpen,
+  );

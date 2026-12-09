@@ -11,11 +11,13 @@ English and Arabic (full RTL) · Swiss editorial design · team lead / member ro
 
 | Page | What it shows |
 |---|---|
-| Home | A one-line summary, progress per area (identity, research, writing, development, testing), who is working on what, overdue tasks, tasks with no owner, latest activity |
+| Goal & milestones | The programme goal and fixed duration, % done vs % of time used, a burn-up chart (finished work, needed pace, forecast finish), a milestone timeline (Gantt) with status, and AI suggestions |
+| Home | Goal progress, AI suggestions, the milestone timeline, a one-line summary, progress per area (identity, research, writing, development, testing), who is working on what, overdue tasks, tasks with no owner, latest activity |
 | Tasks | A three-column board (to do / in progress / done) with filters for area, person, "my tasks", "no owner" and "overdue". Click a card to open it |
-| Task panel | Change status, owner, due date and details. Includes the task's full history (who did what, when) |
+| Task panel | Change status, owner, milestone, due date and details, with the task's full history. **✦ Suggest how to solve it** gives steps, subtasks (add them with one click), risks, a definition of done and a suggested owner |
+| New task | **✦ Smart suggest** fills area, owner and milestone from the title |
 | Team | A card for each person: what they're on, what's next, what they finished. The team lead can add or remove members |
-| Assistant | Ask about the team in plain words ("Who finished the identity work?"). Answers use only the real task data |
+| Assistant | Ask about the team in plain words ("Will we hit the goal on time?"). Available on every page, it knows which page and task you're looking at and suggests follow-up questions |
 
 Everything is clickable: an area opens its tasks, a person opens their tasks,
 and a task anywhere opens its panel.
@@ -70,6 +72,23 @@ serves `frontend/dist` at http://localhost:8000.
 
 Change or remove these accounts before using real data.
 
+## AI design (what to look at)
+
+The rule throughout: **numbers and facts come from deterministic code; the model reasons and
+writes, and its output is checked before anyone sees it.**
+
+| Capability | How it works | Where |
+|---|---|---|
+| Assistant with tool use | Manual tool-use loop with 7 read-only tools (summary, tasks, member, timeline, risks, task context, activity). The model never touches the database | `ai/analyst.py`, `ai/tools.py` |
+| Hallucination guard | Every number in an answer is checked against the tool results. Unverified numbers are shown to the user | `ai/grounding.py` |
+| Context awareness | Page and open task are sent with each question, verified server-side, so "this task" works | `analyst._resolve_context` |
+| Task plans | Structured outputs (JSON schema): steps, subtasks, risks, done-when, owner. A suggested owner must be a real candidate from the context pack, or it is dropped | `ai/coach.py: plan_task` |
+| Classification | New-task area/owner/milestone via a schema with `enum`s built from live data (the model cannot answer outside the team or milestone list) | `coach.suggest_task` |
+| Proactive insights | Rules detect risks (late forecast, late/at-risk milestones, overdue, unowned work, overload). The model only words the advice; any advice with numbers not in the facts falls back to the deterministic wording. Results are cached per fact set | `services/signals.py`, `coach.insights` |
+| Forecasting | Velocity over the last 14 days → forecast finish date vs deadline, needed tasks per week, burn-up series | `services/timeline.py` |
+| Evaluation | A labelled set (EN/AR, including titles with no keywords) compares the rule baseline with the model: `python -m app.ai.evals` (baseline) or `--live` | `ai/evals.py` |
+| Tests without a key | The live paths are tested with a mocked client: tool loop, invented-owner rejection, invented-number fallback | `tests/` |
+
 ## AI assistant: live mode and demo mode
 
 * **Live**: set `ANTHROPIC_API_KEY` in `backend/.env`. Never put it in the
@@ -83,7 +102,7 @@ Change or remove these accounts before using real data.
 ## Tests
 
 ```bash
-cd backend && pytest          # API, permissions, summaries, AI loop (mocked), demo grounding
+cd backend && pytest          # API, permissions, timeline, AI features (mocked live + demo), eval baseline
 cd frontend && npm run build  # type-check + production build
 ```
 

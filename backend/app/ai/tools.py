@@ -13,7 +13,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from ..models import CATEGORIES, STATUSES
-from ..services import team
+from ..services import signals, team, timeline
 
 TOOL_DEFINITIONS: list[dict] = [
     {
@@ -43,6 +43,29 @@ TOOL_DEFINITIONS: list[dict] = [
         "name": "get_member",
         "description": "One member's role, counts (todo/doing/done/overdue) and their tasks as doing_tasks / todo_tasks / done_tasks (most recent first).",
         "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"],
+                         "additionalProperties": False},
+    },
+    {
+        "name": "get_timeline",
+        "description": "The programme: name, goal, start/end dates, days elapsed/left, % of time used, overall % done, "
+                       "remaining tasks, velocity (tasks done per week over the last 14 days), forecast finish date, "
+                       "whether that is on track, tasks/week needed, and every milestone with its dates, progress and "
+                       "status (done, on_track, at_risk, late, upcoming).",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "get_risks",
+        "description": "Risks detected by rules (forecast late, milestones late/at risk, overdue tasks, upcoming tasks "
+                       "without an owner with candidate owners, overloaded or idle members), each with its exact facts. "
+                       "Use this to give recommendations.",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "get_task",
+        "description": "One task in full (description, owner, due date, milestone) plus candidate owners who work in "
+                       "that area with their open-task counts, and related finished tasks. Look up by id or title.",
+        "input_schema": {"type": "object", "properties": {"task_id": {"type": "integer"},
+                                                          "title": {"type": "string"}},
                          "additionalProperties": False},
     },
     {
@@ -122,6 +145,37 @@ class TeamToolbox:
         keep = ("title", "category", "status", "due_date", "overdue", "completed_at")
         return {**{k: m[k] for k in ("name", "title", "role", "total", "todo", "doing", "done", "overdue")},
                 **{f"{g}_tasks": [{k: t[k] for k in keep} for t in m[f"{g}_tasks"]] for g in ("doing", "todo", "done")}}
+
+    def get_timeline(self):
+        tl = timeline.timeline(self.db)
+        tl.pop("burnup", None)
+        return tl
+
+    def get_risks(self):
+        return {"risks": [{k: s[k] for k in ("id", "kind", "severity", "facts")} for s in signals.detect(self.db)]}
+
+    def get_task(self, task_id=None, title=None):
+        from ..models import Task
+        from .coach import task_context
+
+        task = None
+        if task_id is not None:
+            try:
+                task = self.db.get(Task, int(task_id))
+            except (TypeError, ValueError):
+                raise ToolError("task_id must be an integer") from None
+        elif title:
+            n = str(title).strip().lower()
+            rows = team.load_tasks(self.db)
+            hits = [t for t in rows if t.title.lower() == n] or [t for t in rows if n in t.title.lower()]
+            if len(hits) > 1:
+                raise ToolError(f"'{title}' matches several tasks: {', '.join(t.title for t in hits[:8])}")
+            task = hits[0] if hits else None
+        else:
+            raise ToolError("Give task_id or title")
+        if task is None:
+            raise ToolError("No such task")
+        return task_context(self.db, task)
 
     def get_recent_activity(self, limit=None):
         return {"activity": [{k: a[k] for k in ("at", "user", "action", "from", "to", "task", "category")}

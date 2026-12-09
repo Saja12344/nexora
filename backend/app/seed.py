@@ -13,7 +13,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from .auth import hash_password
-from .models import Activity, Task, User, utcnow
+from .models import Activity, Milestone, Project, Task, User, utcnow
 
 LEAD_PASSWORD = "NexoraLead!26"
 MEMBER_PASSWORD = "NexoraTeam!26"
@@ -58,6 +58,26 @@ TASKS = [
     ("تجهيز عرض الإطلاق للإدارة", "other", "doing", "noura", 6, None),
 ]
 
+PROJECT = ("إطلاق تطبيق نكسورا — النسخة الأولى",
+           "إطلاق النسخة الأولى من التطبيق بهوية مكتملة ومحتوى جاهز ونظام دفع يعمل، قبل نهاية البرنامج.",
+           -30, 40)  # start / end, days from today
+
+# title, description, due (days from today), task titles
+MILESTONES = [
+    ("الهوية والبحث", "هوية بصرية معتمدة وفهم واضح للمستخدمين قبل بدء البناء.", -6,
+     ["تصميم الشعار", "اختيار الألوان والخطوط", "مقابلات المستخدمين (8 مقابلات)", "تحليل المنافسين",
+      "رحلة المستخدم", "إعداد المستودع وبيئة التطوير", "تصميم قاعدة البيانات"]),
+    ("النموذج الأولي (MVP)", "نسخة تعمل: تسجيل دخول، لوحة تحكم، دفع، ومحتوى أساسي.", 10,
+     ["دليل الهوية البصرية", "تصميم أيقونات التطبيق", "واجهة برمجة تسجيل الدخول", "صفحة تسجيل الدخول",
+      "لوحة التحكم الرئيسية", "ربط الدفع الإلكتروني", "خطة الاختبار", "نصوص صفحة الهبوط",
+      "كتابة الأسئلة الشائعة", "سياسة الخصوصية والشروط", "اختبار قابلية الاستخدام للنموذج الأولي"]),
+    ("المحتوى والجاهزية", "كل ما يحتاجه المستخدم في أول أسبوع: إشعارات، جوال، رسائل ودليل.", 25,
+     ["قوالب منشورات التواصل الاجتماعي", "استبيان رضا المستخدمين", "رسائل البريد الترحيبية",
+      "محتوى دليل الاستخدام", "الإشعارات الفورية", "نسخة الجوال المتجاوبة"]),
+    ("الاختبار والإطلاق", "اختبار الأداء، ثم العرض على الإدارة والإطلاق.", 40,
+     ["اختبار الأداء والتحميل", "تجهيز عرض الإطلاق للإدارة"]),
+]
+
 DESCRIPTIONS = {
     "دليل الهوية البصرية": "ملف PDF يوضح استخدام الشعار والألوان والخطوط مع أمثلة.",
     "رحلة المستخدم": "من أول زيارة إلى أول عملية ناجحة، مبنية على نتائج المقابلات.",
@@ -71,6 +91,8 @@ def seed(db: Session, force: bool = False) -> bool:
         return False
     db.execute(delete(Activity))
     db.execute(delete(Task))
+    db.execute(delete(Milestone))
+    db.execute(delete(Project))
     db.execute(delete(User))
     db.flush()
 
@@ -85,12 +107,22 @@ def seed(db: Session, force: bool = False) -> bool:
     db.flush()
     lead = people["noura"]
 
+    name, goal, start, end = PROJECT
+    db.add(Project(name=name, goal=goal, start_date=today + timedelta(days=start), end_date=today + timedelta(days=end)))
+    milestone_of: dict[str, int] = {}
+    for m_title, m_desc, m_due, m_tasks in MILESTONES:
+        m = Milestone(title=m_title, description=m_desc, due_date=today + timedelta(days=m_due))
+        db.add(m)
+        db.flush()
+        milestone_of.update({t: m.id for t in m_tasks})
+
     for i, (title, cat, status, who, due, done_ago) in enumerate(TASKS):
-        created = now - timedelta(days=28, hours=-i * 3)
+        created = now - timedelta(days=30, minutes=-i * 7)
         assignee = people.get(who) if who else None
         t = Task(title=title, description=DESCRIPTIONS.get(title), category=cat, status=status,
                  assignee_id=assignee.id if assignee else None, created_by_id=lead.id,
                  due_date=today + timedelta(days=due) if due is not None else None,
+                 milestone_id=milestone_of.get(title),
                  created_at=created, updated_at=created)
         db.add(t)
         db.flush()

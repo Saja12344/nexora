@@ -19,8 +19,8 @@ from sqlalchemy.orm import Session
 from ..auth import current_user, hash_password, require_lead
 from ..config import settings
 from ..db import get_db
-from ..models import CATEGORIES, STATUSES, Activity, Task, User, utcnow
-from ..services import team
+from ..models import CATEGORIES, STATUSES, Activity, Milestone, Project, Task, User, utcnow
+from ..services import team, timeline
 
 router = APIRouter(prefix="/api", tags=["team"])
 
@@ -36,6 +36,7 @@ def member_out(u: User) -> dict:
 def meta(db: Session = Depends(get_db), _: User = Depends(current_user)):
     return {"categories": list(CATEGORIES), "statuses": list(STATUSES),
             "members": [member_out(m) for m in team.load_members(db)],
+            "milestones": [{"id": m.id, "title": m.title, "due_date": m.due_date.isoformat()} for m in timeline.load_milestones(db)],
             "ai": {"mode": "live" if settings.ai_live else "demo", "model": settings.ai_model if settings.ai_live else None}}
 
 
@@ -49,12 +50,73 @@ def activity(limit: int = Query(30, ge=1, le=200), db: Session = Depends(get_db)
     return team.recent_activity(db, limit)
 
 
+# --------------------------------------------------------------------------- programme timeline
+
+@router.get("/timeline")
+def get_timeline(db: Session = Depends(get_db), _: User = Depends(current_user)):
+    """Goal progress, burn-up series, forecast and milestones (all deterministic)."""
+    return timeline.timeline(db)
+
+
+class ProjectIn(BaseModel):
+    name: str = Field(min_length=2, max_length=200)
+    goal: str | None = Field(default=None, max_length=2000)
+    start_date: date
+    end_date: date
+
+
+@router.put("/project")
+def update_project(body: ProjectIn, db: Session = Depends(get_db), _: User = Depends(require_lead)):
+    if body.end_date <= body.start_date:
+        raise HTTPException(422, "The end date must be after the start date")
+    p = timeline.load_project(db) or Project()
+    p.name, p.goal, p.start_date, p.end_date = body.name.strip(), (body.goal or "").strip() or None, body.start_date, body.end_date
+    db.add(p)
+    db.commit()
+    return timeline.timeline(db)
+
+
+class MilestoneIn(BaseModel):
+    title: str = Field(min_length=2, max_length=200)
+    description: str | None = Field(default=None, max_length=2000)
+    due_date: date
+
+
+@router.post("/milestones", status_code=201)
+def add_milestone(body: MilestoneIn, db: Session = Depends(get_db), _: User = Depends(require_lead)):
+    db.add(Milestone(title=body.title.strip(), description=(body.description or "").strip() or None, due_date=body.due_date))
+    db.commit()
+    return timeline.timeline(db)
+
+
+@router.put("/milestones/{milestone_id}")
+def edit_milestone(milestone_id: int, body: MilestoneIn, db: Session = Depends(get_db), _: User = Depends(require_lead)):
+    m = db.get(Milestone, milestone_id)
+    if m is None:
+        raise HTTPException(404, "Milestone not found")
+    m.title, m.description, m.due_date = body.title.strip(), (body.description or "").strip() or None, body.due_date
+    db.commit()
+    return timeline.timeline(db)
+
+
+@router.delete("/milestones/{milestone_id}", status_code=204)
+def delete_milestone(milestone_id: int, db: Session = Depends(get_db), _: User = Depends(require_lead)):
+    m = db.get(Milestone, milestone_id)
+    if m is None:
+        raise HTTPException(404, "Milestone not found")
+    for t in m.tasks:
+        t.milestone_id = None
+    db.delete(m)
+    db.commit()
+
+
 # --------------------------------------------------------------------------- tasks
 
 @router.get("/tasks")
 def list_tasks(status: Status | None = None, category: Category | None = None,
                assignee: str | None = Query(None, description="member id, 'me' or 'none'"),
                overdue: bool = False, q: str | None = Query(None, max_length=80),
+               milestone: int | None = None,
                db: Session = Depends(get_db), user: User = Depends(current_user)):
     tasks = team.load_tasks(db)
     if status:
@@ -71,6 +133,8 @@ def list_tasks(status: Status | None = None, category: Category | None = None,
         tasks = [t for t in tasks if t.assignee_id == int(assignee)]
     if overdue:
         tasks = [t for t in tasks if team.is_overdue(t)]
+    if milestone is not None:
+        tasks = [t for t in tasks if t.milestone_id == milestone]
     if q:
         needle = q.strip().lower()
         tasks = [t for t in tasks if needle in t.title.lower() or needle in (t.description or "").lower()]
@@ -84,6 +148,7 @@ class TaskIn(BaseModel):
     status: Status = "todo"
     assignee_id: int | None = None
     due_date: date | None = None
+    milestone_id: int | None = None
 
 
 class TaskPatch(BaseModel):
@@ -93,6 +158,7 @@ class TaskPatch(BaseModel):
     status: Status | None = None
     assignee_id: int | None = None
     due_date: date | None = None
+    milestone_id: int | None = None
 
 
 def _get_task(db: Session, task_id: int) -> Task:
@@ -100,6 +166,11 @@ def _get_task(db: Session, task_id: int) -> Task:
     if t is None:
         raise HTTPException(404, "Task not found")
     return t
+
+
+def _check_milestone(db: Session, milestone_id: int | None) -> None:
+    if milestone_id is not None and db.get(Milestone, milestone_id) is None:
+        raise HTTPException(422, "Milestone does not exist")
 
 
 def _check_assignee(db: Session, assignee_id: int | None) -> None:
@@ -131,8 +202,9 @@ def create_task(body: TaskIn, db: Session = Depends(get_db), user: User = Depend
     if user.role != "lead" and body.assignee_id not in (None, user.id):
         raise HTTPException(403, "Only the team lead can assign tasks to other people")
     _check_assignee(db, body.assignee_id)
+    _check_milestone(db, body.milestone_id)
     t = Task(title=body.title.strip(), description=(body.description or "").strip() or None, category=body.category,
-             assignee_id=body.assignee_id, due_date=body.due_date, created_by_id=user.id)
+             assignee_id=body.assignee_id, due_date=body.due_date, milestone_id=body.milestone_id, created_by_id=user.id)
     _set_status(t, body.status)
     db.add(t)
     _log(db, t, user, "created", to=t.title)
@@ -160,8 +232,10 @@ def update_task(task_id: int, body: TaskPatch, db: Session = Depends(get_db), us
     if "status" in changes and changes["status"] and changes["status"] != t.status:
         _log(db, t, user, "status", t.status, changes["status"])
         _set_status(t, changes["status"])
+    if "milestone_id" in changes:
+        _check_milestone(db, changes["milestone_id"])
     edited = False
-    for f in ("title", "description", "category", "due_date"):
+    for f in ("title", "description", "category", "due_date", "milestone_id"):
         if f in changes and changes[f] != getattr(t, f):
             if f == "title" and not changes[f]:
                 continue

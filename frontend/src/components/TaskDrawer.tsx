@@ -2,10 +2,11 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useApp, useAsync } from "../lib/app";
-import { bump } from "../lib/bus";
+import { bump, setAssistantOpen } from "../lib/bus";
 import { shortDate } from "../lib/format";
-import type { Category, Task, TaskDetail, TaskStatus } from "../lib/types";
+import type { Category, Task, TaskDetail, TaskStatus, TaskSuggestion } from "../lib/types";
 import { ActivityList } from "./Activity";
+import { PlanPanel } from "./AiPanels";
 import { Avatar, Drawer, ErrorState, Loading, StatusTag } from "./ui";
 
 /** Opens from the URL: ?task=<id> shows a task, ?task=new opens the new-task form (optional &cat=&status=). */
@@ -30,6 +31,7 @@ export function TaskDrawerHost() {
         <TaskForm
           initialCategory={(params.get("cat") as Category) || undefined}
           initialStatus={(params.get("status") as TaskStatus) || undefined}
+          initialMilestone={Number(params.get("ms")) || undefined}
           onDone={(task) => open(task.id)}
           onCancel={close}
         />
@@ -120,6 +122,10 @@ function TaskView({ id, onDeleted }: { id: number; onDeleted: () => void }) {
           </dd>
         </div>
         <div>
+          <dt>{t("milestone")}</dt>
+          <dd>{meta?.milestones.find((m) => m.id === data.milestone_id)?.title ?? <span className="muted">{t("no_milestone")}</span>}</dd>
+        </div>
+        <div>
           <dt>{t("due")}</dt>
           <dd className={data.overdue ? "text-accent" : ""}>{data.due_date ? shortDate(data.due_date, lang) : t("no_due")}</dd>
         </div>
@@ -163,6 +169,13 @@ function TaskView({ id, onDeleted }: { id: number; onDeleted: () => void }) {
       ) : null}
 
       <div className="taskview__block">
+        <PlanPanel key={data.id} task={data} onChanged={reload} />
+        <button className="linkbtn askai" onClick={() => setAssistantOpen(true)}>
+          ✦ {t("ask_ai")} →
+        </button>
+      </div>
+
+      <div className="taskview__block">
         <div className="eyebrow">{t("history")}</div>
         <ActivityList items={data.activity} withTask={false} />
       </div>
@@ -170,8 +183,8 @@ function TaskView({ id, onDeleted }: { id: number; onDeleted: () => void }) {
   );
 }
 
-function TaskForm({ task, initialCategory, initialStatus, onDone, onCancel }: { task?: Task; initialCategory?: Category; initialStatus?: TaskStatus; onDone: (t: Task) => void; onCancel: () => void }) {
-  const { t, user, meta, cat, status: statusLabel } = useApp();
+function TaskForm({ task, initialCategory, initialStatus, initialMilestone, onDone, onCancel }: { task?: Task; initialCategory?: Category; initialStatus?: TaskStatus; initialMilestone?: number; onDone: (t: Task) => void; onCancel: () => void }) {
+  const { t, user, meta, cat, status: statusLabel, lang } = useApp();
   const isLead = user?.role === "lead";
   const [title, setTitle] = useState(task?.title ?? "");
   const [description, setDescription] = useState(task?.description ?? "");
@@ -179,10 +192,29 @@ function TaskForm({ task, initialCategory, initialStatus, onDone, onCancel }: { 
   const [status, setStatus] = useState<TaskStatus>(task?.status ?? initialStatus ?? "todo");
   const [assignee, setAssignee] = useState<string>(task ? String(task.assignee_id ?? "") : isLead ? "" : String(user?.id ?? ""));
   const [due, setDue] = useState(task?.due_date ?? "");
+  const [milestone, setMilestone] = useState<string>(String(task?.milestone_id ?? initialMilestone ?? ""));
+  const [suggestion, setSuggestion] = useState<TaskSuggestion | null>(null);
+  const [suggesting, setSuggesting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const owners = isLead ? meta?.members ?? [] : meta?.members.filter((m) => m.id === user?.id) ?? [];
+
+  const suggest = async () => {
+    if (title.trim().length < 3 || suggesting) return;
+    setSuggesting(true);
+    try {
+      const r = await api.post<TaskSuggestion>("/api/ai/suggest-task", { title: title.trim(), description: description.trim() || null, lang });
+      setSuggestion(r);
+      setCategory(r.category);
+      if (r.milestone_id) setMilestone(String(r.milestone_id));
+      if (r.assignee_id && (isLead || r.assignee_id === user?.id)) setAssignee(String(r.assignee_id));
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSuggesting(false);
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -193,6 +225,7 @@ function TaskForm({ task, initialCategory, initialStatus, onDone, onCancel }: { 
       description: description.trim() || null,
       category,
       due_date: due || null,
+      milestone_id: milestone ? Number(milestone) : null,
       ...(task ? {} : { status, assignee_id: assignee ? Number(assignee) : null }),
     };
     try {
@@ -212,6 +245,21 @@ function TaskForm({ task, initialCategory, initialStatus, onDone, onCancel }: { 
         <span>{t("title")}</span>
         <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} required autoFocus />
       </label>
+      {!task ? (
+        <div className="smartsuggest">
+          <button type="button" className="btn btn--ai btn--sm" onClick={suggest} disabled={suggesting || title.trim().length < 3}>
+            ✦ {suggesting ? t("loading") : t("ai_suggest")}
+          </button>
+          {suggestion ? (
+            <span className="small">
+              <span className={`mode mode--${suggestion.mode}`}><i aria-hidden />{suggestion.mode === "live" ? t("mode_live") : t("mode_demo")}</span>{" "}
+              {suggestion.reason}
+            </span>
+          ) : (
+            <span className="muted small">{t("ai_suggest_hint")}</span>
+          )}
+        </div>
+      ) : null}
       <label className="field">
         <span>{t("area")}</span>
         <select value={category} onChange={(e) => setCategory(e.target.value as Category)}>
@@ -247,6 +295,17 @@ function TaskForm({ task, initialCategory, initialStatus, onDone, onCancel }: { 
           </label>
         </div>
       ) : null}
+      <label className="field">
+        <span>{t("milestone")}</span>
+        <select value={milestone} onChange={(e) => setMilestone(e.target.value)}>
+          <option value="">{t("no_milestone")}</option>
+          {meta?.milestones.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.title}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="field">
         <span>{t("due")}</span>
         <input type="date" value={due} onChange={(e) => setDue(e.target.value)} dir="ltr" />

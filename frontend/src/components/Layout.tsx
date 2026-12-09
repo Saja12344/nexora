@@ -1,11 +1,13 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useApp } from "../lib/app";
 import type { TKey } from "../lib/i18n";
+import { FloatingAssistant } from "./AiPanels";
 import { TaskDrawerHost } from "./TaskDrawer";
 import { Avatar, ModeBadge } from "./ui";
 
 const NAV: { to: string; key: TKey }[] = [
   { to: "/", key: "nav_home" },
+  { to: "/goal", key: "nav_goal" },
   { to: "/tasks", key: "nav_tasks" },
   { to: "/team", key: "nav_team" },
   { to: "/assistant", key: "nav_assistant" },
@@ -56,6 +58,7 @@ export function Layout() {
         <main className="content">
           <Outlet />
           <TaskDrawerHost />
+          <FloatingAssistant />
         </main>
       </div>
     </div>

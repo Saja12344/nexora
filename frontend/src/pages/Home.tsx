@@ -1,16 +1,19 @@
 import { Link } from "react-router-dom";
 import { ActivityList } from "../components/Activity";
+import { Insights } from "../components/AiPanels";
+import { GoalSummary, MilestoneTimeline } from "../components/charts";
 import { Avatar, ErrorState, Loading, Progress, Section } from "../components/ui";
 import { api } from "../lib/api";
 import { useApp, useAsync } from "../lib/app";
 import { bump, useDataVersion } from "../lib/bus";
 import { shortDate } from "../lib/format";
-import type { Task, TeamSummary } from "../lib/types";
+import type { Task, TeamSummary, Timeline } from "../lib/types";
 
 export default function HomePage() {
   const { t, lang, cat, user } = useApp();
   const v = useDataVersion();
   const { data, error, loading, reload } = useAsync(() => api.get<TeamSummary>("/api/summary"), [v]);
+  const tl = useAsync(() => api.get<Timeline>("/api/timeline"), [v]);
 
   if (loading && !data) return <Loading rows={6} />;
   if (error || !data) return <ErrorState message={error ?? ""} onRetry={reload} />;
@@ -27,6 +30,23 @@ export default function HomePage() {
           + {t("new_task")}
         </Link>
       </header>
+
+      {tl.data?.project ? (
+        <Link to="/goal" className="goal-link" aria-label={t("see_goal")}>
+          <GoalSummary tl={tl.data} />
+        </Link>
+      ) : null}
+
+      <div className="split split--ai">
+        <Section title={`✦ ${t("ai_insights")}`} hint={t("ai_insights_hint")}>
+          <Insights limit={4} />
+        </Section>
+        {tl.data?.milestones.length ? (
+          <Section title={t("milestones_title")} aside={<Link to="/goal" className="linkbtn">{t("see_goal")} →</Link>}>
+            <MilestoneTimeline tl={tl.data} compact />
+          </Section>
+        ) : null}
+      </div>
 
       <section className="brief">
         <div className="eyebrow">{t("in_short")}</div>

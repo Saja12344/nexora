@@ -27,6 +27,7 @@ def task_out(t: Task, on: date | None = None) -> dict:
         "assignee_id": t.assignee_id,
         "assignee": t.assignee.name if t.assignee else None,
         "due_date": t.due_date.isoformat() if t.due_date else None,
+        "milestone_id": t.milestone_id,
         "overdue": is_overdue(t, on),
         "created_at": t.created_at.isoformat(),
         "updated_at": t.updated_at.isoformat(),

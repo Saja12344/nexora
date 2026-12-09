@@ -22,6 +22,7 @@ export interface Meta {
   categories: Category[];
   statuses: TaskStatus[];
   members: Member[];
+  milestones: { id: number; title: string; due_date: string }[];
   ai: { mode: "live" | "demo"; model: string | null };
 }
 
@@ -34,6 +35,7 @@ export interface Task {
   assignee_id: number | null;
   assignee: string | null;
   due_date: string | null;
+  milestone_id: number | null;
   overdue: boolean;
   created_at: string;
   updated_at: string;
@@ -111,4 +113,91 @@ export interface AiAnswer {
   answer: string;
   evidence: Evidence[];
   grounding: Grounding;
+  follow_ups?: string[];
+}
+
+export type MilestoneStatus = "done" | "on_track" | "at_risk" | "late" | "upcoming";
+
+export interface MilestoneRow {
+  id: number;
+  title: string;
+  description: string | null;
+  start_date: string;
+  due_date: string;
+  days_left: number;
+  total: number;
+  done: number;
+  doing: number;
+  remaining: number;
+  overdue: number;
+  done_pct: number;
+  time_pct: number;
+  status: MilestoneStatus;
+}
+
+export interface Timeline {
+  today: string;
+  project: {
+    name: string;
+    goal: string | null;
+    start_date: string;
+    end_date: string;
+    days_total: number;
+    days_elapsed: number;
+    days_left: number;
+    time_pct: number;
+    needed_per_week: number;
+    on_track: boolean;
+    forecast_gap_days: number | null;
+  } | null;
+  progress: { total: number; done: number; remaining: number; done_pct: number };
+  velocity: { window_days: number; done_in_window: number; per_week: number };
+  forecast_date: string | null;
+  milestones: MilestoneRow[];
+  burnup: { date: string; scope: number; done: number }[];
+}
+
+export interface Insight {
+  id: string;
+  kind: string;
+  severity: "high" | "medium" | "low";
+  href: string | null;
+  title: string;
+  advice: string;
+  facts: Record<string, unknown>;
+  fallback?: boolean;
+}
+
+export interface InsightsResponse {
+  mode: "live" | "demo";
+  model: string | null;
+  notice: string | null;
+  insights: Insight[];
+}
+
+export interface TaskPlan {
+  summary: string;
+  steps: { title: string; detail: string }[];
+  subtasks: { title: string; category: Category }[];
+  risks: string[];
+  done_when: string[];
+  suggested_owner: string | null;
+  suggested_owner_id: number | null;
+  owner_reason: string;
+}
+
+export interface PlanResponse {
+  mode: "live" | "demo";
+  model: string | null;
+  notice: string | null;
+  plan: TaskPlan;
+}
+
+export interface TaskSuggestion {
+  mode: "live" | "demo";
+  model: string | null;
+  category: Category;
+  assignee_id: number | null;
+  milestone_id: number | null;
+  reason: string;
 }

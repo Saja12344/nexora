@@ -18,6 +18,7 @@ export default function TasksPage() {
   const overdue = params.get("overdue") === "1";
   const onlyStatus = params.get("status") as TaskStatus | null;
   const q = params.get("q") ?? "";
+  const milestone = params.get("milestone") ?? "";
   const [search, setSearch] = useState(q);
 
   useEffect(() => {
@@ -29,8 +30,8 @@ export default function TasksPage() {
   }, [search]);
 
   const { data, error, loading, reload } = useAsync(
-    () => api.get<Task[]>("/api/tasks", { category, assignee, overdue: overdue ? "true" : null, q }),
-    [category, assignee, overdue, q, v],
+    () => api.get<Task[]>("/api/tasks", { category, assignee, overdue: overdue ? "true" : null, q, milestone }),
+    [category, assignee, overdue, q, milestone, v],
   );
 
   function set(key: string, value: string | null) {
@@ -41,13 +42,14 @@ export default function TasksPage() {
     setParams(p, { replace: true });
   }
 
-  const filtered = Boolean(category || assignee || overdue || onlyStatus || q);
+  const filtered = Boolean(category || assignee || overdue || onlyStatus || q || milestone);
   const cols = onlyStatus ? [onlyStatus] : COLUMNS;
   const newHref = (s: TaskStatus) => {
     const p = new URLSearchParams(params);
     p.set("task", "new");
     p.set("status", s);
     if (category) p.set("cat", category);
+    if (milestone) p.set("ms", milestone);
     return `?${p.toString()}`;
   };
 
@@ -91,6 +93,14 @@ export default function TasksPage() {
             {meta?.members.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
+              </option>
+            ))}
+          </select>
+          <select value={milestone} onChange={(e) => set("milestone", e.target.value || null)} aria-label={t("milestone")}>
+            <option value="">{t("all_milestones")}</option>
+            {meta?.milestones.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.title}
               </option>
             ))}
           </select>

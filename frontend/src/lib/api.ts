@@ -72,6 +72,7 @@ export const api = {
   get: <T>(path: string, params: Record<string, string | number | null | undefined> = {}) =>
     request<T>("GET", path + qs(params)),
   post: <T>(path: string, body?: unknown) => request<T>("POST", path, body),
+  put: <T>(path: string, body: unknown) => request<T>("PUT", path, body),
   patch: <T>(path: string, body: unknown) => request<T>("PATCH", path, body),
   del: <T>(path: string) => request<T>("DELETE", path),
   blob: (path: string) => request<Blob>("GET", path, undefined, true),
