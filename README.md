@@ -134,8 +134,26 @@ with the API from one container, and a Render blueprint (`render.yaml`).
 
 Notes: the free plan sleeps when idle. The SQLite demo data is reset on every
 restart, which suits a showcase. For data that persists, set
-`NEXORA_DATABASE_URL` to a Postgres database. Vercel only suits the frontend:
-it can't hold the SQLite file and doesn't run a long-lived API process.
+`NEXORA_DATABASE_URL` to a Postgres database.
+
+### Vercel
+
+`vercel.json` builds the React app and serves the API from one Python function
+(`api/index.py`).
+
+1. Import the repo in Vercel. Keep **Root Directory** as the repo root; the build
+   settings come from `vercel.json`.
+2. Under **Settings → Environment Variables** add:
+   * `NEXORA_SECRET_KEY`: a long random string. Without it, sign-in won't
+     persist across serverless instances.
+   * `GEMINI_API_KEY` (or another provider key).
+3. Redeploy.
+
+Serverless instances have no persistent disk, so each instance seeds its own
+copy of the demo data in `/tmp`. Edits can disappear when an instance is
+recycled, and usage limits are counted per instance. That is fine for a
+portfolio demo. For real use, set `NEXORA_DATABASE_URL` to a hosted Postgres
+database (Neon, Supabase) or deploy on Render.
 
 ## Tests
 

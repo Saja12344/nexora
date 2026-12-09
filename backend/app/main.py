@@ -21,13 +21,22 @@ log = logging.getLogger("nexora")
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
+def ensure_ready() -> None:
+    """Create tables and seed the demo team if empty. Safe to call more than once.
+
+    Called from the lifespan hook, and directly by serverless entry points (Vercel), which may
+    not run lifespan events.
+    """
     Base.metadata.create_all(engine)
     if settings.seed_on_startup:
         with SessionLocal() as db:
             if seed(db):
                 log.info("Seeded fictional demo team")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    ensure_ready()
     log.info("AI mode: %s", f"live ({settings.ai_provider}: {settings.ai_model})" if settings.ai_live
              else "demo (no AI provider key set)")
     yield
