@@ -1,25 +1,31 @@
-# NEXORA — Goal & Performance Intelligence
+# NEXORA — Team Task Tracker
 
-An AI-assisted platform for tracking organizational, departmental and individual
-goals. **Every number is computed by a deterministic analytics engine**. The AI
-analyst only explains numbers it receives from that engine, and every figure in
-its answers is checked against them.
+A simple tracker for a tech team: **who finished the identity work, who did the
+research, who wrote the content, who is coding, what is left, and who owns it.**
 
-English and Arabic (full RTL) · Swiss editorial design · Admin / Manager / Executive roles.
+English and Arabic (full RTL) · Swiss editorial design · team lead / member roles.
 
-> All employees, departments and figures in the sample data are fictional.
+> The demo team and its tasks are fictional.
 
-## Features
+## What's in it
 
-| | |
+| Page | What it shows |
 |---|---|
-| Executive dashboard | Org goals, overall achievement, achieved / exceeded / below target, department comparison, monthly trend, goals at risk, anomalies |
-| Employee analytics | Targets, actuals, achievement %, status, history; filter by department, status and period; detail drawer |
-| Departments | Comparison, current vs previous period, top performers, gaps, how each person contributes to department goals |
-| Goal alignment | Org → department → individual tree, unaligned goals, goals behind, goals with no contributors, dependencies |
-| AI analyst | Questions in plain English or Arabic, answered with tool-grounded figures and a "verified" check |
-| Reports | Executive summary, top departments and people, gaps, risks, AI insights, next steps; PDF export (EN / AR) |
-| Data import | Excel / CSV upload, column mapping, validation (missing values, bad numbers, bad periods, duplicates…), preview, import |
+| Home | A one-line summary, progress per area (identity, research, writing, development, testing), who is working on what, overdue tasks, tasks with no owner, latest activity |
+| Tasks | A three-column board (to do / in progress / done) with filters for area, person, "my tasks", "no owner" and "overdue". Click a card to open it |
+| Task panel | Change status, owner, due date and details. Includes the task's full history (who did what, when) |
+| Team | A card for each person: what they're on, what's next, what they finished. The team lead can add or remove members |
+| Assistant | Ask about the team in plain words ("Who finished the identity work?"). Answers use only the real task data |
+
+Everything is clickable: an area opens its tasks, a person opens their tasks,
+and a task anywhere opens its panel.
+
+### Who can do what
+
+* **Member**: updates their own tasks, creates tasks for themselves, and takes
+  ("claims") tasks that have no owner.
+* **Team lead**: everything. Assigns any task to anyone, deletes tasks, and
+  manages members.
 
 ## Quick start
 
@@ -28,13 +34,14 @@ Requirements: Python 3.11+, Node 20+.
 ```bash
 # 1. Backend
 cd backend
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env            # add ANTHROPIC_API_KEY to enable live AI (optional)
 uvicorn app.main:app --reload --port 8000
 ```
 
-The database is created and seeded with sample data on first start.
+On first start the database is created and seeded with the demo team.
+Run `python -m app.seed --force` to reset it.
 
 ```bash
 # 2. Frontend (new terminal)
@@ -43,57 +50,54 @@ npm install
 npm run dev                     # http://localhost:5173 (proxies /api to :8000)
 ```
 
-For a single-server setup, run `npm run build` in `frontend/`; FastAPI then
+For a single-server setup, run `npm run build` in `frontend/`. FastAPI then
 serves `frontend/dist` at http://localhost:8000.
+
+> Upgrading from the earlier "performance intelligence" version? The data
+> model changed. Delete `backend/nexora.db` once so the new demo team is
+> seeded.
 
 ### Demo accounts
 
-| Role | Email | Password |
+| Who | Email | Password |
 |---|---|---|
-| Admin | admin@nexora.demo | NexoraAdmin!26 |
-| Executive | executive@nexora.demo | NexoraExec!26 |
-| Manager (Sales) | sales.manager@nexora.demo | NexoraManager!26 |
-| Manager (Marketing) | marketing.manager@nexora.demo | NexoraManager!26 |
+| Noura (team lead) | lead@nexora.demo | NexoraLead!26 |
+| Fahad (identity & UI design) | fahad@nexora.demo | NexoraTeam!26 |
+| Reem (UX research) | reem@nexora.demo | NexoraTeam!26 |
+| Omar (content) | omar@nexora.demo | NexoraTeam!26 |
+| Khalid (front-end) | khalid@nexora.demo | NexoraTeam!26 |
+| Lama (back-end) | lama@nexora.demo | NexoraTeam!26 |
 
 Change or remove these accounts before using real data.
 
-## AI: live mode and demo mode
+## AI assistant: live mode and demo mode
 
-* **Live**: set `ANTHROPIC_API_KEY` in `backend/.env` (never in the frontend
-  or in git). The analyst uses Claude via the Anthropic SDK with a read-only
-  analytics tool set. Model and effort are set with `NEXORA_AI_MODEL` and
-  `NEXORA_AI_EFFORT`.
+* **Live**: set `ANTHROPIC_API_KEY` in `backend/.env`. Never put it in the
+  frontend or in git. The assistant uses Claude through the Anthropic SDK with
+  read-only tools over the task data. Every number in an answer is checked
+  against what those tools returned.
 * **Demo**: with no key, answers are built from templates over the same real
-  metrics and are always labelled **Demo mode**, both in the UI and in the API
-  (`"mode": "demo"`). They are not presented as live AI analysis.
-
-## Sample data
-
-* `backend/sample_data/nexora_sample_performance.csv` / `.xlsx`: 612 clean records, 6 months.
-* `backend/sample_data/nexora_sample_with_errors.csv`: Arabic and non-standard
-  headers plus deliberate errors, for trying the import validation.
-* Regenerate: `python -m app.seed --export sample_data`. Reset the DB: `python -m app.seed --force`.
+  task data. They are always labelled **Demo mode** in the UI and in the API
+  (`"mode": "demo"`).
 
 ## Tests
 
 ```bash
-cd backend && pytest          # engine, API/RBAC, import validation, AI loop (mocked)
+cd backend && pytest          # API, permissions, summaries, AI loop (mocked), demo grounding
 cd frontend && npm run build  # type-check + production build
 ```
 
 ## Configuration
 
-See `backend/.env.example`. Main variables: `ANTHROPIC_API_KEY`,
-`NEXORA_DATABASE_URL` (SQLite by default, any SQLAlchemy URL such as Postgres),
-`NEXORA_SECRET_KEY` (set it in production), `NEXORA_CORS_ORIGINS`,
-`NEXORA_MAX_UPLOAD_MB`, `NEXORA_PDF_FONT`.
+See `backend/.env.example`. The main variables are:
 
-## Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): components, data model,
-metric definitions, RBAC, and how the AI uses the analytics engine.
+* `ANTHROPIC_API_KEY`
+* `NEXORA_DATABASE_URL`: SQLite by default, or any SQLAlchemy URL.
+* `NEXORA_SECRET_KEY`: set this in production.
+* `NEXORA_CORS_ORIGINS`
 
 ## Tech stack
 
-FastAPI · SQLAlchemy 2 · pandas · Anthropic Python SDK · reportlab (+ arabic-reshaper, python-bidi) ·
-React 19 · TypeScript · Vite · React Router · Recharts
+FastAPI · SQLAlchemy 2 · Anthropic Python SDK · React 19 · TypeScript · Vite · React Router
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.

@@ -72,18 +72,7 @@ export const api = {
   get: <T>(path: string, params: Record<string, string | number | null | undefined> = {}) =>
     request<T>("GET", path + qs(params)),
   post: <T>(path: string, body?: unknown) => request<T>("POST", path, body),
+  patch: <T>(path: string, body: unknown) => request<T>("PATCH", path, body),
   del: <T>(path: string) => request<T>("DELETE", path),
   blob: (path: string) => request<Blob>("GET", path, undefined, true),
 };
-
-export async function downloadBlob(path: string, filename: string) {
-  const blob = await api.blob(path);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}

@@ -2,8 +2,8 @@
 
 * Passwords: PBKDF2-HMAC-SHA256 with per-user salt (stdlib only).
 * Tokens: compact HMAC-SHA256 signed tokens with expiry (JWT-like, stdlib only).
-* Scope: a manager is bound to one department; every analytics query is filtered by
-  ``Scope`` on the backend, so hiding UI elements is never the only protection.
+* Roles: ``lead`` manages tasks and people; ``member`` may only change tasks assigned to them.
+  Every rule is checked on the backend, so hiding UI elements is never the only protection.
 """
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ import hmac
 import json
 import secrets
 import time
-from dataclasses import dataclass
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -97,30 +96,4 @@ def require_roles(*roles: str):
     return checker
 
 
-@dataclass(frozen=True)
-class Scope:
-    """Data visibility for the current user. ``department_id=None`` means organization-wide."""
-
-    role: str
-    department_id: int | None
-
-    @property
-    def org_wide(self) -> bool:
-        return self.department_id is None
-
-
-def user_scope(user: User = Depends(current_user)) -> Scope:
-    if user.role == "manager":
-        if user.department_id is None:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "Manager account has no department assigned")
-        return Scope(role=user.role, department_id=user.department_id)
-    return Scope(role=user.role, department_id=None)
-
-
-def resolve_department_filter(scope: Scope, requested: int | None) -> int | None:
-    """Combine a requested department filter with the user's scope; managers cannot escape theirs."""
-    if scope.org_wide:
-        return requested
-    if requested is not None and requested != scope.department_id:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Managers can only view their own department")
-    return scope.department_id
+require_lead = require_roles("lead")

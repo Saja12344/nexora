@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ErrorState, Markdown, ModeBadge, NoData } from "../components/ui";
+import { ErrorState, Markdown, ModeBadge } from "../components/ui";
 import { api } from "../lib/api";
 import { useApp } from "../lib/app";
-import { periodLabel } from "../lib/format";
 import type { TKey } from "../lib/i18n";
 import type { AiAnswer } from "../lib/types";
 
@@ -14,10 +13,10 @@ interface Msg {
 }
 
 const SUGGESTIONS: TKey[] = ["q1", "q2", "q3", "q4", "q5", "q6"];
-const STORE = "nexora.chat";
+const STORE = "nexora.team-chat";
 
-export default function AnalystPage() {
-  const { t, lang, period, meta } = useApp();
+export default function AssistantPage() {
+  const { t, lang, meta } = useApp();
   const [messages, setMessages] = useState<Msg[]>(() => {
     try {
       return JSON.parse(sessionStorage.getItem(STORE) || "[]");
@@ -34,8 +33,6 @@ export default function AnalystPage() {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
 
-  if (meta && !meta.periods.length) return <NoData />;
-
   const ask = async (question: string) => {
     const q = question.trim();
     if (!q || busy) return;
@@ -44,7 +41,7 @@ export default function AnalystPage() {
     setInput("");
     setBusy(true);
     try {
-      const res = await api.post<AiAnswer>("/api/ai/ask", { question: q, history, lang, period });
+      const res = await api.post<AiAnswer>("/api/ai/ask", { question: q, history, lang });
       setMessages((m) => [...m, { role: "assistant", content: res.answer, meta: res }]);
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: "", error: (e as Error).message }]);
@@ -62,11 +59,8 @@ export default function AnalystPage() {
     <div className="page analyst">
       <header className="page__head">
         <div>
-          <div className="eyebrow">
-            {periodLabel(period, lang)} · {meta?.scope}
-          </div>
-          <h1>{t("analyst_title")}</h1>
-          <p className="lede">{t("analyst_lede")}</p>
+          <h1>{t("assistant_title")}</h1>
+          <p className="lede">{t("assistant_lede")}</p>
         </div>
         <div className="analyst__head-actions">
           {meta ? <ModeBadge mode={meta.ai.mode} model={meta.ai.model} /> : null}
@@ -148,9 +142,9 @@ function AnswerBlock({ answer }: { answer: AiAnswer }) {
     <div className="msg msg--ai">
       <div className="msg__meta">
         <ModeBadge mode={answer.mode} model={answer.model} />
-        <span className={`grounding ${g.grounded ? "is-ok" : "is-warn"}`}>
+        {g.numbers_checked || !g.grounded ? <span className={`grounding ${g.grounded ? "is-ok" : "is-warn"}`}>
           {g.grounded ? `✓ ${t("grounded_ok", { v: g.numbers_verified, c: g.numbers_checked })}` : `⚠ ${t("grounded_warn", { list: g.unverified.join(", ") })}`}
-        </span>
+        </span> : null}
       </div>
       {answer.notice ? <div className="notice">{answer.notice}</div> : null}
       <div className="msg__body">

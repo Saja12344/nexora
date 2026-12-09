@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, setUnauthorizedHandler, tokenStore } from "./api";
-import { dictionaries, STATUS_LABELS, translate, type Lang, type TKey } from "./i18n";
+import { dictionaries, translate, type Lang, type TKey } from "./i18n";
 import type { Meta, User } from "./types";
 
 interface AppState {
@@ -11,14 +11,20 @@ interface AppState {
   t: (key: TKey, vars?: Record<string, string | number>) => string;
   list: (key: "login_points") => string[];
   status: (s: string | null | undefined) => string;
-  period: string | null;
-  setPeriod: (p: string | null) => void;
+  cat: (c: string | null | undefined) => string;
   meta: Meta | null;
   refreshMeta: () => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
-  deptName: (name: string | null | undefined, nameAr?: string | null) => string;
 }
+
+const helpers = (lang: Lang) => ({
+  lang,
+  t: (key: TKey, vars?: Record<string, string | number>) => translate(lang, key, vars),
+  list: (key: "login_points") => dictionaries[lang][key] as unknown as string[],
+  status: (s: string | null | undefined) => (s ? translate(lang, `status_${s}` as TKey) : "—"),
+  cat: (c: string | null | undefined) => (c ? translate(lang, `cat_${c}` as TKey) : "—"),
+});
 
 const Ctx = createContext<AppState | null>(null);
 
@@ -26,14 +32,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem("nexora.lang") as Lang) || "en");
-  const [period, setPeriod] = useState<string | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
 
   const logout = useCallback(() => {
     tokenStore.clear();
     setUser(null);
     setMeta(null);
-    setPeriod(null);
   }, []);
 
   useEffect(() => setUnauthorizedHandler(logout), [logout]);
@@ -41,7 +45,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const refreshMeta = useCallback(async () => {
     const m = await api.get<Meta>("/api/meta");
     setMeta(m);
-    setPeriod((p) => (p && m.periods.includes(p) ? p : m.latest_period));
   }, []);
 
   useEffect(() => {
@@ -79,20 +82,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       ready,
-      lang,
+      ...helpers(lang),
       setLang: setLangState,
-      t: (key, vars) => translate(lang, key, vars),
-      list: (key) => dictionaries[lang][key] as unknown as string[],
-      status: (s) => (s ? STATUS_LABELS[lang][s] ?? s : "—"),
-      period,
-      setPeriod,
       meta,
       refreshMeta,
       login,
       logout,
-      deptName: (name, nameAr) => (lang === "ar" && nameAr ? nameAr : name ?? "—"),
     }),
-    [user, ready, lang, period, meta, refreshMeta, login, logout],
+    [user, ready, lang, meta, refreshMeta, login, logout],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -103,11 +100,7 @@ export function LangScope({ lang, children }: { lang: Lang; children: ReactNode 
   const value = useMemo<AppState>(
     () => ({
       ...parent,
-      lang,
-      t: (key, vars) => translate(lang, key, vars),
-      list: (key) => dictionaries[lang][key] as unknown as string[],
-      status: (s) => (s ? STATUS_LABELS[lang][s] ?? s : "—"),
-      deptName: (name, nameAr) => (lang === "ar" && nameAr ? nameAr : name ?? "—"),
+      ...helpers(lang),
     }),
     [parent, lang],
   );

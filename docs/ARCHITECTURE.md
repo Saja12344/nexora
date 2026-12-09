@@ -1,106 +1,79 @@
-# NEXORA — Architecture
-
-## 1. Principle: numbers are computed, words are generated
+# NEXORA architecture
 
 ```
- Excel / CSV ──► Import service ──► Database (SQLite / Postgres)
-  (validate, map, preview)               │
-                                         ▼
-                           Analytics engine (pandas, deterministic)
-                           every %, count, rank, status, trend
-                                         │
-              ┌──────────────────────────┼──────────────────────────┐
-              ▼                          ▼                          ▼
-      REST analytics API          AI tool layer (12 tools)     Report builder
-      (dashboards, tables)        validated JSON packets        (packet + PDF)
-              │                          │                          │
-              │                   LLM (Claude) — reads tool         │
-              │                   results only, writes prose        │
-              │                          │                          │
-              │                   Grounding check: every number     │
-              │                   in the answer is matched back     │
-              │                   to a tool result                  │
-              ▼                          ▼                          ▼
-                         React UI (EN / AR, RTL, role-aware)
+React (Vite, TS) ──/api──▶ FastAPI ──▶ SQLAlchemy ──▶ SQLite / Postgres
+                              │
+                              └─ AI assistant ──▶ Anthropic API (optional)
+                                   └─ read-only tools over services/team.py
 ```
 
-* The LLM never sees the database and never computes. It calls read-only
-  analytics tools (`app/ai/tools.py`) that return already-computed metrics
-  for the caller's **scope** (a manager only ever receives their department).
-* After the answer is written, `app/ai/grounding.py` extracts every number
-  and checks it against the numbers returned by the tools (plus the fixed
-  status thresholds). The UI shows "verified" or lists unverified figures.
-* Report insights use structured outputs (JSON schema) so they slot into
-  fixed report sections; the numeric sections of the report come from the
-  engine, not the model.
-* **Demo mode** (no `ANTHROPIC_API_KEY`, or `NEXORA_AI_FORCE_DEMO=true`):
-  answers are templated from the same tool results and are always labelled
-  `mode: "demo"` with a visible notice. They are never presented as live AI.
+## Data model (`backend/app/models.py`)
 
-## 2. Components
+| Table | Fields |
+|---|---|
+| `users` | name, email, title (e.g. "Front-end developer"), role `lead` \| `member`, password hash |
+| `tasks` | title, description, category (`identity`, `research`, `writing`, `development`, `testing`, `other`), status (`todo`, `doing`, `done`), assignee, created_by, due_date, completed_at |
+| `activity` | task, user, action (`created`, `assigned`, `status`, `edited`), from → to, timestamp |
 
-| Layer | Path | Responsibility |
+Every write records an `activity` row, which drives the "latest activity"
+feed and each task's history. `completed_at` is set when a task moves to
+`done` and cleared when it leaves `done`.
+
+## Summaries (`backend/app/services/team.py`)
+
+All counts are plain deterministic queries:
+
+* `total`, `todo`, `doing`, `done`, and `done_pct`.
+* `overdue`: not done, and the due date is before today.
+* `unassigned`: open tasks with no owner.
+* `done_last_7_days`.
+* Per area and per person, the same counts plus the person's in-progress,
+  to-do and finished task lists.
+
+## Permissions (`backend/app/routers/team_routes.py`)
+
+| Action | Member | Lead |
 |---|---|---|
-| Config | `backend/app/config.py` | Env-var settings, `.env` loader, API key handling |
-| Auth / RBAC | `backend/app/auth.py` | PBKDF2 passwords, HMAC-signed tokens, `Scope`, role guards |
-| Data model | `backend/app/models.py` | SQLAlchemy models (below) |
-| Analytics | `backend/app/analytics/engine.py` | All metric definitions and calculations |
-| Import | `backend/app/services/importer.py` | Parse CSV/XLSX, column mapping (EN/AR synonyms), validation, upsert |
-| Reports | `backend/app/services/reports.py` | Report packet + bilingual PDF (reportlab, Arabic shaping + bidi) |
-| AI | `backend/app/ai/` | `tools.py` (tool schemas + executor), `analyst.py` (Claude tool loop, structured insights), `grounding.py`, `demo.py` |
-| API | `backend/app/routers/` | auth, analytics, ai, reports, admin (import, users, data) |
-| UI | `frontend/src/` | React 19 + Vite + Recharts; pages per feature; `lib/i18n.ts` EN/AR |
+| View everything | ✓ | ✓ |
+| Create a task | for self or unassigned | for anyone |
+| Update status, details or due date | own tasks only | any task |
+| Assign | self or nobody | anyone |
+| Claim an unassigned task | ✓ | ✓ |
+| Delete a task, add or remove members | | ✓ |
 
-## 3. Data model
+Removing a member leaves their open tasks unassigned.
 
-```
-Department (code, name, name_ar)
-Employee   (code, name, job_title, department_id)
-Goal       (code, title, title_ar, level: organization|department|individual,
-            department_id, owner_employee_id, parent_id → Goal,
-            unit, weight, direction: higher|lower, rollup: sum|average)
-GoalDependency (goal_id → depends_on_id)
-PerformanceRecord (goal_id, employee_id?, period YYYY-MM, target, actual,
-                   source, import_batch_id)   unique(goal_id, period)
-ImportBatch (filename, counts, created_by, created_at)
-User   (email, name, role: admin|manager|executive, department_id?)
-Report (period, lang, scope, ai_mode, payload JSON)
-```
+## API
 
-Alignment is the `parent_id` chain: individual → department → organization.
-A goal with no parent (below organization level) is **unaligned**.
+| | |
+|---|---|
+| `POST /api/auth/login`, `GET /api/auth/me` | HMAC-signed bearer tokens; PBKDF2 password hashes |
+| `GET /api/meta` | areas, statuses, members, AI mode |
+| `GET /api/summary` | everything the home and team pages show |
+| `GET /api/tasks?status=&category=&assignee=<id\|me\|none>&overdue=&q=` | task list |
+| `GET/PATCH/DELETE /api/tasks/{id}`, `POST /api/tasks`, `POST /api/tasks/{id}/claim` | task CRUD |
+| `GET /api/activity` | activity feed |
+| `POST/DELETE /api/members` | team management (lead only) |
+| `GET /api/ai/status`, `POST /api/ai/ask` | assistant |
 
-## 4. Metric definitions (deterministic)
+## AI assistant (`backend/app/ai/`)
 
-* **Achievement %** — `actual / target × 100` for higher-is-better goals,
-  `target / actual × 100` for lower-is-better goals. Capped at 150 when
-  aggregated so one outlier cannot dominate.
-* **Employee score** — weight-averaged achievement of their individual goals.
-* **Department goal** — roll-up of contributing individual records
-  (sum of targets/actuals, or average, per the goal's `rollup`).
-* **Organization goal** — weight-averaged achievement of its department goals.
-* **Status** — ≥105 Exceeded · ≥100 Achieved · ≥90 On Track · ≥75 At Risk · otherwise Below Target.
-* **Goal at risk** — status At Risk / Below Target, or declining two periods in
-  a row by ≥3 pp in total while below 100%.
-* **Anomaly** — period-over-period change whose z-score across employees is
-  |z| ≥ 2 and whose size is ≥ 15 pp.
-* **Gaps** — goals furthest below target, ranked by shortfall.
+* `tools.py`: four read-only tools: `get_team_summary`, `list_tasks`,
+  `get_member` and `get_recent_activity`.
+* `analyst.py`: a manual tool-use loop on Claude (max 8 rounds). The system
+  prompt forbids inventing tasks, people or numbers.
+* `grounding.py`: extracts every number in the answer, ignoring dates, and
+  checks it against the tool results. Unverified numbers are shown to the user.
+* `demo.py`: used when no API key is set. Intent matching (EN/AR) plus
+  templated answers built from the same tools, always labelled demo mode.
 
-## 5. Roles
+## Frontend (`frontend/src/`)
 
-| Role | Sees | Can do |
-|---|---|---|
-| Executive | Whole organization | Dashboards, AI analyst, reports |
-| Manager | Own department only (enforced in every query and AI tool) | Same, scoped |
-| Admin | Whole organization | Everything + import, users, data reset |
-
-## 6. AI request flow
-
-1. `POST /api/ai/ask` with a question and period.
-2. Backend builds a toolbox bound to the user's scope and calls Claude with the
-   system prompt (use tool numbers only; explain only with evidence; say when
-   data is insufficient) and the 12 tool definitions.
-3. Manual tool loop (≤ 8 rounds); each tool call runs the analytics engine.
-4. Final text → grounding check → response with `mode`, `tools_used`,
-   `grounding` and the answer. API errors return HTTP 502 with a clear message
-   instead of a fabricated answer.
+* Pages: `Home`, `Tasks` (board), `Team`, `Assistant`, `Login`.
+* `components/TaskDrawer.tsx`: the task panel and new-task form. It opens
+  from the URL (`?task=<id>` or `?task=new`), so any task link anywhere opens
+  it, and links can be shared.
+* Board filters live in the URL (`/tasks?category=identity`, `?assignee=me`, `?overdue=1`).
+* `lib/bus.ts`: a tiny "data changed" signal so every page refreshes after a write.
+* `lib/i18n.ts`: the EN/AR dictionary. The layout uses CSS logical properties,
+  so RTL mirrors without separate styles.

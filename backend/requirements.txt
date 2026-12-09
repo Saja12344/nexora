@@ -3,13 +3,7 @@ uvicorn[standard]>=0.54
 SQLAlchemy>=2.1
 pydantic>=2.13
 email-validator>=2.4
-python-multipart>=0.0.32
-pandas>=3.0
-openpyxl>=3.1
 anthropic>=2.18
-reportlab>=5.0
-arabic-reshaper>=3.1
-python-bidi>=0.6
 
 # tests
 pytest>=9.1

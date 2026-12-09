@@ -18,8 +18,7 @@ class LoginIn(BaseModel):
 
 
 def user_out(u: User) -> dict:
-    return {"id": u.id, "email": u.email, "name": u.name, "role": u.role, "department_id": u.department_id,
-            "department": u.department.name if u.department else None}
+    return {"id": u.id, "email": u.email, "name": u.name, "role": u.role, "title": u.title}
 
 
 @router.post("/login")

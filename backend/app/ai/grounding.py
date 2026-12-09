@@ -1,6 +1,6 @@
 """Numeric grounding check for AI output.
 
-Every number in an AI answer should come from a tool result (deterministic metrics). This
+Every number in an AI answer should come from a tool result (deterministic team data). This
 check extracts the numbers from the answer and verifies each one against the numbers that
 appeared in the evidence. Unverified numbers are surfaced to the user in the UI.
 """
@@ -10,7 +10,7 @@ import re
 from typing import Any
 
 _ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
-_PERIOD_RE = re.compile(r"\b\d{4}-\d{2}\b")
+_PERIOD_RE = re.compile(r"\b\d{4}-\d{2}(?:-\d{2})?\b")
 _CODE_RE = re.compile(r"\b[A-Z]{2,5}(?:-[A-Z]{1,4})?-G?\d+(?:-[A-Z]+-\d+)?\b")
 _LIST_MARKER_RE = re.compile(r"(?m)^\s*\d+[.)]\s+")
 _NUM_RE = re.compile(r"(?<![\w.])[-+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])[-+]?\d+(?:\.\d+)?")
@@ -64,15 +64,8 @@ def _matches(x: float, sources: set[float]) -> bool:
     return False
 
 
-def reference_constants() -> set[float]:
-    """Definitional values (status thresholds) that may appear without coming from data."""
-    from ..config import settings
-
-    return {float(v) for v in settings.thresholds.__dict__.values()}
-
-
 def check_grounding(answer: str, evidence: list[Any]) -> dict:
-    sources = collect_numbers(evidence) | reference_constants()
+    sources = collect_numbers(evidence) | {7.0}  # "last 7 days" is a fixed window, not data
     nums = extract_numbers(answer)
     unverified = sorted({raw for raw, val in nums if not _matches(val, sources)})
     return {

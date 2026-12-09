@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .db import Base, SessionLocal, engine
-from .routers import admin_routes, ai_routes, analytics_routes, auth_routes, report_routes
+from .routers import ai_routes, auth_routes, team_routes
 from .seed import seed
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -27,16 +27,16 @@ async def lifespan(_: FastAPI):
     if settings.seed_on_startup:
         with SessionLocal() as db:
             if seed(db):
-                log.info("Seeded fictional demo data")
+                log.info("Seeded fictional demo team")
     log.info("AI mode: %s", f"live ({settings.ai_model})" if settings.ai_live else "demo (no ANTHROPIC_API_KEY)")
     yield
 
 
-app = FastAPI(title="NEXORA — Goal & Performance Intelligence API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="NEXORA — Team Task Tracker API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False,
                    allow_methods=["*"], allow_headers=["Authorization", "Content-Type"])
 
-for r in (auth_routes, analytics_routes, ai_routes, report_routes, admin_routes):
+for r in (auth_routes, team_routes, ai_routes):
     app.include_router(r.router)
 
 

@@ -1,29 +1,33 @@
-export const pct = (v: number | null | undefined, digits = 1) =>
-  v === null || v === undefined || Number.isNaN(v) ? "—" : `${v.toFixed(digits).replace(/\.0$/, "")}%`;
+import type { Lang } from "./i18n";
 
-export const num = (v: number | null | undefined) => {
-  if (v === null || v === undefined || Number.isNaN(v)) return "—";
-  if (Math.abs(v) >= 1_000_000) return `${(v / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M`;
-  if (Math.abs(v) >= 10_000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-  return Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { maximumFractionDigits: 2 });
-};
-
-export const delta = (v: number | null | undefined) =>
-  v === null || v === undefined ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v).toFixed(1).replace(/\.0$/, "")}`;
-
-export const periodLabel = (p: string | null | undefined, lang: "en" | "ar" = "en") => {
-  if (!p) return "—";
-  const [y, m] = p.split("-").map(Number);
-  const d = new Date(Date.UTC(y, m - 1, 1));
-  return d.toLocaleDateString(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
-};
-
-export const shortPeriod = (p: string, lang: "en" | "ar" = "en") => {
-  const [y, m] = p.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+/** "12 Dec" / "12 ديسمبر" from YYYY-MM-DD (no time zone shifts). */
+export const shortDate = (iso: string | null | undefined, lang: Lang) => {
+  if (!iso) return "—";
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+    day: "numeric",
     month: "short",
     timeZone: "UTC",
   });
 };
 
-export const statusKey = (s: string | null | undefined) => (s ? s.toLowerCase().replace(/\s+/g, "-") : "none");
+/** "3 days ago" style, from an ISO timestamp (server time is UTC). */
+export const ago = (iso: string, lang: Lang) => {
+  const then = new Date(iso.endsWith("Z") ? iso : `${iso}Z`).getTime();
+  const mins = Math.round((Date.now() - then) / 60000);
+  const rtf = new Intl.RelativeTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en", { numeric: "auto" });
+  if (Math.abs(mins) < 60) return rtf.format(-mins, "minute");
+  const hours = Math.round(mins / 60);
+  if (Math.abs(hours) < 24) return rtf.format(-hours, "hour");
+  return rtf.format(-Math.round(hours / 24), "day");
+};
+
+export const initials = (name: string) =>
+  /[\u0600-\u06FF]/.test(name)
+    ? name.trim()[0] ?? "?" // Arabic letters don't read well as two-letter initials
+    : name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join("");

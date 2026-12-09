@@ -2,10 +2,9 @@ import { useState, type FormEvent } from "react";
 import { useApp } from "../lib/app";
 
 const DEMO = [
-  { email: "executive@nexora.demo", password: "NexoraExec!26", role: "role_executive" as const },
-  { email: "admin@nexora.demo", password: "NexoraAdmin!26", role: "role_admin" as const },
-  { email: "sales.manager@nexora.demo", password: "NexoraManager!26", role: "role_manager" as const, dept: "Sales" },
-  { email: "marketing.manager@nexora.demo", password: "NexoraManager!26", role: "role_manager" as const, dept: "Marketing" },
+  { email: "lead@nexora.demo", password: "NexoraLead!26", name: { ar: "نورة السالم", en: "Noura Alsalem" }, role: "role_lead" as const },
+  { email: "fahad@nexora.demo", password: "NexoraTeam!26", name: { ar: "فهد العتيبي", en: "Fahad Alotaibi" }, role: "role_member" as const },
+  { email: "khalid@nexora.demo", password: "NexoraTeam!26", name: { ar: "خالد الدوسري", en: "Khalid Aldosari" }, role: "role_member" as const },
 ];
 
 export default function LoginPage() {
@@ -80,7 +79,7 @@ export default function LoginPage() {
                 setPassword(d.password);
               }}
             >
-              <strong>{t(d.role)}{d.dept ? ` · ${d.dept}` : ""}</strong>
+              <strong>{d.name[lang]} · {t(d.role)}</strong>
               <span dir="ltr">{d.email}</span>
             </button>
           ))}

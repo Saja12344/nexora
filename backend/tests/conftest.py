@@ -12,10 +12,9 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.main import app  # noqa: E402
 
 PASSWORDS = {
-    "admin@nexora.demo": "NexoraAdmin!26",
-    "executive@nexora.demo": "NexoraExec!26",
-    "sales.manager@nexora.demo": "NexoraManager!26",
-    "marketing.manager@nexora.demo": "NexoraManager!26",
+    "lead@nexora.demo": "NexoraLead!26",
+    "fahad@nexora.demo": "NexoraTeam!26",
+    "reem@nexora.demo": "NexoraTeam!26",
 }
 
 

@@ -1,8 +1,8 @@
-"""Analytics tools exposed to the AI analyst.
+"""Read-only tools the AI assistant may call.
 
-The model never touches the database. It can only call these functions, each of which
-returns *pre-computed, validated* metrics from the deterministic engine, already restricted
-to the caller's RBAC scope. Inputs are validated here (the model's arguments are untrusted).
+The model never touches the database. Each tool returns facts computed by
+``services.team`` (deterministic). Tool inputs come from the model, so they are
+validated here.
 """
 from __future__ import annotations
 
@@ -10,223 +10,122 @@ import json
 from collections.abc import Callable
 from typing import Any
 
-from ..analytics.engine import STATUSES, Analytics
+from sqlalchemy.orm import Session
 
-PERIOD_PROP = {"type": "string", "description": "Reporting month as YYYY-MM. Omit for the latest period.",
-               "pattern": r"^\d{4}-\d{2}$"}
+from ..models import CATEGORIES, STATUSES
+from ..services import team
 
 TOOL_DEFINITIONS: list[dict] = [
     {
-        "name": "get_organization_summary",
-        "description": "Headline KPIs for a period: overall achievement %, employees achieved/exceeded/below target, "
-                       "status distribution, goal counts, change vs previous period, and available periods.",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP}, "additionalProperties": False},
+        "name": "get_team_summary",
+        "description": "Team totals (todo/doing/done/overdue, % done), progress per area (identity, research, writing, "
+                       "development, testing, other), per-person counts, number of unassigned open tasks, and tasks "
+                       "finished in the last 7 days. Includes today's date.",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
-        "name": "list_employees",
-        "description": "Employees with their weighted achievement score, status, previous score and change for a period. "
-                       "Filter by department name and/or status; sort by score or change.",
+        "name": "list_tasks",
+        "description": "Tasks with title, area, status, owner, due date and whether overdue. Filter by any combination.",
         "input_schema": {
             "type": "object",
             "properties": {
-                "period": PERIOD_PROP,
-                "department": {"type": "string", "description": "Department name, e.g. 'Sales'."},
-                "status": {"type": "string", "enum": STATUSES},
-                "min_score": {"type": "number"},
-                "max_score": {"type": "number"},
-                "sort_by": {"type": "string", "enum": ["score_desc", "score_asc", "change_desc", "change_asc"]},
-                "limit": {"type": "integer", "minimum": 1, "maximum": 60},
+                "status": {"type": "string", "enum": list(STATUSES)},
+                "category": {"type": "string", "enum": list(CATEGORIES)},
+                "member": {"type": "string", "description": "Member name (or part of it)."},
+                "unassigned": {"type": "boolean", "description": "Only tasks nobody owns yet."},
+                "overdue": {"type": "boolean", "description": "Only open tasks past their due date."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100},
             },
             "additionalProperties": False,
         },
     },
     {
-        "name": "get_employee_detail",
-        "description": "One employee's goals (target, actual, achievement, status, parent department goal) and score history.",
-        "input_schema": {
-            "type": "object",
-            "properties": {"employee": {"type": "string", "description": "Employee name or code (e.g. EMP-012)."},
-                           "period": PERIOD_PROP},
-            "required": ["employee"], "additionalProperties": False,
-        },
-    },
-    {
-        "name": "compare_departments",
-        "description": "Department ranking for a period: score, achievement rate, employees at risk, gap to target, "
-                       "department goal achievement, and change vs a comparison period (default previous).",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP, "compare_period": PERIOD_PROP},
+        "name": "get_member",
+        "description": "One member's role, counts (todo/doing/done/overdue) and their tasks as doing_tasks / todo_tasks / done_tasks (most recent first).",
+        "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"],
                          "additionalProperties": False},
     },
     {
-        "name": "compare_periods",
-        "description": "Organization and department score change between two periods, plus counts of employees who moved "
-                       "into or out of target.",
-        "input_schema": {"type": "object", "properties": {"current": PERIOD_PROP, "previous": PERIOD_PROP},
+        "name": "get_recent_activity",
+        "description": "Latest changes: who created, assigned, started or finished which task, with timestamps.",
+        "input_schema": {"type": "object", "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 60}},
                          "additionalProperties": False},
-    },
-    {
-        "name": "get_top_movers",
-        "description": "Employees with the largest improvement and decline in score vs the previous period.",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP,
-                                                           "n": {"type": "integer", "minimum": 1, "maximum": 15}},
-                         "additionalProperties": False},
-    },
-    {
-        "name": "get_at_risk_goals",
-        "description": "Goals at risk in a period, with reason codes: 'below_threshold' (status At Risk/Below Target) "
-                       "and/or 'declining_two_periods'. Covers organization, department and individual goals.",
-        "input_schema": {"type": "object", "properties": {
-            "period": PERIOD_PROP, "level": {"type": "string", "enum": ["organization", "department", "individual"]},
-            "limit": {"type": "integer", "minimum": 1, "maximum": 60}}, "additionalProperties": False},
-    },
-    {
-        "name": "get_anomalies",
-        "description": "Statistically unusual score changes vs the previous period (|z| >= 2 and |change| >= 15 points). "
-                       "Identifies *what* changed, not why.",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP}, "additionalProperties": False},
-    },
-    {
-        "name": "get_performance_gaps",
-        "description": "Largest gaps: employees furthest below 100%, individual goals with the largest shortfall "
-                       "(in goal units), and departments' gap to target in points.",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP,
-                                                           "n": {"type": "integer", "minimum": 1, "maximum": 20}},
-                         "additionalProperties": False},
-    },
-    {
-        "name": "get_goal_alignment",
-        "description": "Goal alignment health: alignment rate, unaligned goals, department goals without contributors, "
-                       "department goals behind, and cross-team dependencies with upstream status.",
-        "input_schema": {"type": "object", "properties": {"period": PERIOD_PROP}, "additionalProperties": False},
-    },
-    {
-        "name": "get_department_contributions",
-        "description": "For one department: each department goal and how individual goals contribute to it "
-                       "(share of actual or weight share, achievement, status).",
-        "input_schema": {"type": "object", "properties": {"department": {"type": "string"}, "period": PERIOD_PROP},
-                         "required": ["department"], "additionalProperties": False},
-    },
-    {
-        "name": "get_trends",
-        "description": "Monthly score series for the organization and each department, plus monthly achievement rate.",
-        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
 ]
 
 
-class ToolError(Exception):
+class ToolError(ValueError):
     pass
 
 
-class AnalyticsToolbox:
-    def __init__(self, analytics: Analytics):
-        self.a = analytics
+def _limit(v: Any, default: int, hi: int) -> int:
+    try:
+        return max(1, min(hi, int(v))) if v is not None else default
+    except (TypeError, ValueError):
+        return default
 
-    # -- helpers
-    def _period(self, value: Any) -> str | None:
-        if value in (None, ""):
-            return None
-        try:
-            return self.a.period(str(value))
-        except ValueError as exc:
-            raise ToolError(str(exc)) from None
 
-    def _dept_id(self, name: Any) -> int:
-        if not name:
-            raise ToolError("department is required")
-        n = str(name).strip().lower()
-        d = self.a.ds.departments
-        hit = d[(d["name"].str.lower() == n) | (d["code"].str.lower() == n) | (d["name_ar"].fillna("") == str(name).strip())]
-        if hit.empty:
-            hit = d[d["name"].str.lower().str.contains(n, regex=False)]
-        if hit.empty:
-            raise ToolError(f"Department '{name}' not found in your scope. Available: {', '.join(d['name'])}")
-        return int(hit.iloc[0]["id"])
+class TeamToolbox:
+    def __init__(self, db: Session):
+        self.db = db
+        self._summary: dict | None = None
 
-    def _employee_id(self, ref: Any) -> int:
-        e = self.a.ds.employees
-        s = str(ref or "").strip().lower()
-        hit = e[(e["code"].str.lower() == s) | (e["name"].str.lower() == s)]
-        if hit.empty:
-            hit = e[e["name"].str.lower().str.contains(s, regex=False)] if s else hit
-        if hit.empty:
-            raise ToolError(f"Employee '{ref}' not found in your scope.")
+    @property
+    def summary(self) -> dict:
+        if self._summary is None:
+            self._summary = team.summary(self.db)
+        return self._summary
+
+    def _member(self, name: Any) -> dict:
+        n = str(name or "").strip().lower()
+        if not n:
+            raise ToolError("name is required")
+        people = self.summary["members"]
+        hit = [p for p in people if p["name"].lower() == n] or [p for p in people if n in p["name"].lower()]
+        if not hit:
+            raise ToolError(f"No member matches '{name}'. Members: {', '.join(p['name'] for p in people)}")
         if len(hit) > 1:
-            raise ToolError(f"'{ref}' matches several employees: {', '.join(hit['name'])}. Be more specific.")
-        return int(hit.iloc[0]["id"])
-
-    @staticmethod
-    def _limit(v: Any, default: int, hi: int) -> int:
-        try:
-            return max(1, min(hi, int(v))) if v is not None else default
-        except (TypeError, ValueError):
-            return default
+            raise ToolError(f"'{name}' matches several members: {', '.join(p['name'] for p in hit)}")
+        return hit[0]
 
     # -- tools
-    def get_organization_summary(self, period=None):
-        s = self.a.summary(self._period(period))
-        s.pop("thresholds", None)
-        return s
+    def get_team_summary(self):
+        s = self.summary
+        return {"today": s["today"], "totals": s["totals"], "unassigned_open_tasks": s["unassigned"],
+                "done_last_7_days": s["done_last_7_days"], "areas": s["categories"],
+                "members": [{k: m[k] for k in ("name", "title", "role", "total", "todo", "doing", "done", "overdue",
+                                                "categories")} for m in s["members"]]}
 
-    def list_employees(self, period=None, department=None, status=None, min_score=None, max_score=None,
-                       sort_by="score_desc", limit=None):
+    def list_tasks(self, status=None, category=None, member=None, unassigned=False, overdue=False, limit=None):
         if status and status not in STATUSES:
             raise ToolError(f"status must be one of {STATUSES}")
-        rows = self.a.employees(self._period(period), self._dept_id(department) if department else None, status)
-        if min_score is not None:
-            rows = [r for r in rows if r["score"] is not None and r["score"] >= float(min_score)]
-        if max_score is not None:
-            rows = [r for r in rows if r["score"] is not None and r["score"] <= float(max_score)]
-        key = {"score_desc": lambda r: -(r["score"] or 0), "score_asc": lambda r: r["score"] or 0,
-               "change_desc": lambda r: -(r["change_pp"] if r["change_pp"] is not None else -1e9),
-               "change_asc": lambda r: r["change_pp"] if r["change_pp"] is not None else 1e9}.get(sort_by or "score_desc")
-        if key is None:
-            raise ToolError("invalid sort_by")
-        rows.sort(key=key)
-        total = len(rows)
-        rows = rows[: self._limit(limit, 25, 60)]
-        return {"total_matching": total, "returned": len(rows), "employees": rows}
+        if category and category not in CATEGORIES:
+            raise ToolError(f"category must be one of {CATEGORIES}")
+        rows = [team.task_out(t) for t in team.load_tasks(self.db)]
+        if status:
+            rows = [r for r in rows if r["status"] == status]
+        if category:
+            rows = [r for r in rows if r["category"] == category]
+        if member:
+            m = self._member(member)
+            rows = [r for r in rows if r["assignee_id"] == m["id"]]
+        if unassigned:
+            rows = [r for r in rows if r["assignee_id"] is None and r["status"] != "done"]
+        if overdue:
+            rows = [r for r in rows if r["overdue"]]
+        keep = ("title", "category", "status", "assignee", "due_date", "overdue", "completed_at")
+        lim = _limit(limit, 40, 100)
+        return {"count": len(rows), "tasks": [{k: r[k] for k in keep} for r in rows[:lim]]}
 
-    def get_employee_detail(self, employee, period=None):
-        d = self.a.employee_detail(self._employee_id(employee), self._period(period))
-        if d is None:
-            raise ToolError("Employee not found")
-        return d
+    def get_member(self, name):
+        m = self._member(name)
+        keep = ("title", "category", "status", "due_date", "overdue", "completed_at")
+        return {**{k: m[k] for k in ("name", "title", "role", "total", "todo", "doing", "done", "overdue")},
+                **{f"{g}_tasks": [{k: t[k] for k in keep} for t in m[f"{g}_tasks"]] for g in ("doing", "todo", "done")}}
 
-    def compare_departments(self, period=None, compare_period=None):
-        return {"departments": self.a.departments(self._period(period), self._period(compare_period))}
-
-    def compare_periods(self, current=None, previous=None):
-        return self.a.compare_periods(self._period(current), self._period(previous))
-
-    def get_top_movers(self, period=None, n=5):
-        return self.a.movers(self._period(period), self._limit(n, 5, 15))
-
-    def get_at_risk_goals(self, period=None, level=None, limit=None):
-        rows = self.a.at_risk_goals(self._period(period))
-        if level:
-            rows = [r for r in rows if r["level"] == level]
-        total = len(rows)
-        return {"total": total, "goals": rows[: self._limit(limit, 25, 60)]}
-
-    def get_anomalies(self, period=None):
-        return {"method": "z-score of period-over-period score change; |z|>=2 and |change|>=15 points",
-                "anomalies": self.a.anomalies(self._period(period))}
-
-    def get_performance_gaps(self, period=None, n=10):
-        return self.a.gaps(self._period(period), self._limit(n, 10, 20))
-
-    def get_goal_alignment(self, period=None):
-        al = self.a.alignment(self._period(period))
-        al.pop("tree", None)
-        return al
-
-    def get_department_contributions(self, department, period=None):
-        return {"department": department,
-                "goals": self.a.department_contributions(self._dept_id(department), self._period(period))}
-
-    def get_trends(self):
-        return self.a.trends()
+    def get_recent_activity(self, limit=None):
+        return {"activity": [{k: a[k] for k in ("at", "user", "action", "from", "to", "task", "category")}
+                             for a in team.recent_activity(self.db, _limit(limit, 20, 60))]}
 
     # -- dispatch
     def run(self, name: str, args: dict | None) -> tuple[dict, bool]:

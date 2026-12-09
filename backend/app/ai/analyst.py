@@ -1,58 +1,48 @@
-"""AI Performance Analyst.
+"""AI team assistant.
 
-Live mode: Claude (Anthropic API) runs a tool-use loop over ``AnalyticsToolbox``. It only
-sees structured, pre-computed, RBAC-scoped metrics returned by those tools.
+Live mode: Claude (Anthropic API) runs a tool-use loop over ``TeamToolbox``. It only sees
+structured facts computed by ``services.team`` through those read-only tools.
 Demo mode: when no API key is configured, ``demo.py`` produces clearly labelled,
-template-generated answers from the same deterministic metrics. Demo output is never
-presented as live AI analysis.
+template-generated answers from the same facts. Demo output is never presented as live AI.
 """
 from __future__ import annotations
 
-import json
 import logging
 from typing import Any
 
 import anthropic
 
-from ..analytics.engine import Analytics
+from sqlalchemy.orm import Session
+
 from ..config import settings
 from . import demo
 from .grounding import check_grounding
-from .tools import TOOL_DEFINITIONS, AnalyticsToolbox, to_json
+from .tools import TOOL_DEFINITIONS, TeamToolbox, to_json
 
 log = logging.getLogger("nexora.ai")
 
 MAX_TOOL_ROUNDS = 8
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
-ANALYST_SYSTEM = """You are NEXORA's AI Performance Analyst for an organization's goal and KPI data.
+ANALYST_SYSTEM = """You are NEXORA's assistant for a small product/tech team (identity & design, research,
+writing, development, testing). You help the team lead and members see who is doing what.
 
 Data access
-- You can only see data through the provided tools. They return metrics computed by a deterministic
-  analytics engine and are already restricted to the user's access scope. You have no other data.
-- Call tools before answering any question about performance. Use the fewest calls that fully answer.
+- You can only see data through the provided tools. They return facts computed from the team's task
+  list. You have no other data. Call tools before answering any question about the team or its tasks.
 
-Numbers
-- Every number you state must appear in a tool result. Copy values as given (rounding to whole numbers is fine).
-- Do not calculate new numbers yourself (no sums, averages, differences, percentages or forecasts).
-  If a figure is not available from a tool, say it is not available rather than estimating it.
-- Always say which period a figure refers to (YYYY-MM).
-
-Explanations
-- Only explain why something happened when the tool results contain supporting evidence, for example a
-  department goal falling because specific contributing individual goals fell, or an upstream dependency
-  being at risk. Present such links as "the data shows" with the evidence.
-- When the data does not show a cause, say so plainly and name what information would be needed
-  (e.g. pipeline data, staffing changes). Never invent reasons, events, or employee circumstances.
-- Treat anomalies as statistical signals that warrant review, not as proof of a problem.
+Numbers and facts
+- Every number you state must appear in a tool result. Do not calculate new numbers yourself.
+- Only mention tasks, people and dates that appear in tool results. Never invent tasks, reasons or
+  personal circumstances. If the data does not show why something is late, say so.
 
 Recommendations
-- Recommendations must follow from the evidence. Keep them specific and actionable (who, what, when).
+- Suggestions (e.g. who could take an unassigned task) must follow from the data, such as current
+  workload or the areas a person already works in. Present them as suggestions for the lead to decide.
 
 Style
-- Write for executives: lead with the direct answer, then short bullets with evidence. Plain markdown,
-  no tables unless asked, no headings for short answers. Use employee and department names as given.
-- Status vocabulary: Exceeded (>=105%), Achieved (>=100%), On Track (>=90%), At Risk (>=75%), Below Target (<75%).
+- Short and plain. Lead with the direct answer, then a few bullets. Use names and task titles as given.
+- Status words: todo = not started, doing = in progress, done = finished. Overdue = open and past its due date.
 """
 
 
@@ -101,19 +91,17 @@ def _text(response: Any) -> str:
     return "\n".join(b.text for b in response.content if getattr(b, "type", None) == "text").strip()
 
 
-def _scope_note(scope_label: str, lang: str, period: str | None) -> str:
-    lang_line = ("Respond in Modern Standard Arabic. Keep employee names, codes and periods as given."
-                 if lang == "ar" else "Respond in English.")
-    return (f"Context: the user's data scope is {scope_label}. Default period if the user does not specify one: "
-            f"{period or 'latest available'}. {lang_line}")
+def _context_note(user_name: str, lang: str) -> str:
+    lang_line = ("Respond in Modern Standard Arabic. Keep names and task titles as given."
+                 if lang == "ar" else "Respond in English. Keep names and task titles as given.")
+    return f"Context: the person asking is {user_name}. {lang_line}"
 
 
-def ask(analytics: Analytics, question: str, history: list[dict], lang: str, period: str | None,
-        scope_label: str) -> dict:
-    """Answer a natural-language question. Returns answer, mode, evidence and grounding report."""
-    toolbox = AnalyticsToolbox(analytics)
+def ask(db: Session, question: str, history: list[dict], lang: str, user_name: str) -> dict:
+    """Answer a natural-language question about the team. Returns answer, mode, evidence and grounding."""
+    toolbox = TeamToolbox(db)
     if not settings.ai_live:
-        return demo.answer(toolbox, question, lang, period)
+        return demo.answer(toolbox, question, lang)
 
     client = _client()
     messages: list[dict] = []
@@ -125,7 +113,7 @@ def ask(analytics: Analytics, question: str, history: list[dict], lang: str, per
         messages.pop(0)
     if messages and messages[-1]["role"] == "user":
         messages.pop()
-    messages.append({"role": "user", "content": f"{_scope_note(scope_label, lang, period)}\n\nQuestion: {question}"})
+    messages.append({"role": "user", "content": f"{_context_note(user_name, lang)}\n\nQuestion: {question}"})
 
     evidence: list[dict] = []
     response = None
@@ -148,7 +136,7 @@ def ask(analytics: Analytics, question: str, history: list[dict], lang: str, per
             results.append({"type": "tool_result", "tool_use_id": tu.id, "content": to_json(data), "is_error": is_error})
         messages.append({"role": "user", "content": results})
     else:
-        log.info("AI analyst hit the tool-round limit")
+        log.info("AI assistant hit the tool-round limit")
 
     answer = _text(response) if response is not None else ""
     if response is not None and response.stop_reason == "max_tokens":
@@ -164,59 +152,3 @@ def _result(mode: str, answer: str, evidence: list[dict], response: Any | None) 
         "evidence": [{"tool": e["tool"], "input": e["input"], "error": e["error"], "result": e["result"]} for e in evidence],
         "grounding": check_grounding(answer, [e["result"] for e in evidence]),
     }
-
-
-# --------------------------------------------------------------------------- report insights
-
-INSIGHT_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "executive_summary": {"type": "string"},
-        "insights": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"title": {"type": "string"}, "detail": {"type": "string"},
-                           "evidence": {"type": "string"},
-                           "severity": {"type": "string", "enum": ["positive", "neutral", "attention", "critical"]}},
-            "required": ["title", "detail", "evidence", "severity"], "additionalProperties": False}},
-        "recommendations": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"action": {"type": "string"}, "rationale": {"type": "string"}, "owner": {"type": "string"},
-                           "priority": {"type": "string", "enum": ["high", "medium", "low"]}},
-            "required": ["action", "rationale", "owner", "priority"], "additionalProperties": False}},
-        "data_limitations": {"type": "array", "items": {"type": "string"}},
-    },
-    "required": ["executive_summary", "insights", "recommendations", "data_limitations"],
-    "additionalProperties": False,
-}
-
-REPORT_SYSTEM = ANALYST_SYSTEM + """
-Task: write the narrative sections of a performance report from the verified metrics packet in the user
-message. Produce 4-7 insights and 3-6 recommendations. Each insight's "evidence" field must cite the exact
-figures from the packet it relies on. List any questions the data cannot answer in data_limitations.
-"""
-
-
-def report_insights(packet: dict, lang: str, scope_label: str) -> dict:
-    if not settings.ai_live:
-        return demo.report_insights(packet, lang)
-    client = _client()
-    lang_line = "Write all text in Modern Standard Arabic." if lang == "ar" else "Write all text in English."
-    response = _call(
-        client, model=settings.ai_model, max_tokens=16000, system=REPORT_SYSTEM,
-        output_config={"effort": settings.ai_effort, "format": {"type": "json_schema", "schema": INSIGHT_SCHEMA}},
-        messages=[{"role": "user", "content": f"Scope: {scope_label}. {lang_line}\n\nVerified metrics packet (JSON):\n"
-                                              f"{to_json(packet)}"}],
-    )
-    if response.stop_reason == "refusal":
-        raise AIUnavailable("The AI model declined to generate insights for this report.")
-    try:
-        data = json.loads(_text(response))
-    except json.JSONDecodeError:
-        raise AIUnavailable("The AI returned an unreadable response. Please try again.") from None
-    text_blob = " ".join([data.get("executive_summary", "")]
-                         + [f"{i['detail']} {i['evidence']}" for i in data.get("insights", [])]
-                         + [f"{r['action']} {r['rationale']}" for r in data.get("recommendations", [])])
-    data["mode"] = "live"
-    data["model"] = getattr(response, "model", settings.ai_model)
-    data["grounding"] = check_grounding(text_blob, [packet])
-    return data

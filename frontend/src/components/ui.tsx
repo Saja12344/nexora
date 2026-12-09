@@ -2,38 +2,31 @@ import { Fragment, useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useApp } from "../lib/app";
-import { delta, statusKey } from "../lib/format";
+import { initials } from "../lib/format";
 
-export function StatusPill({ status }: { status: string | null | undefined }) {
+export function StatusTag({ status }: { status: string }) {
   const { status: label } = useApp();
   return (
-    <span className={`pill pill--${statusKey(status)}`}>
+    <span className={`tag tag--${status}`}>
       <i aria-hidden />
       {label(status)}
     </span>
   );
 }
 
-/** Horizontal bar on a 0–150% scale with a 100% reference mark. */
-export function ScoreBar({ value, compact = false }: { value: number | null | undefined; compact?: boolean }) {
-  const v = value ?? 0;
-  const w = Math.max(0, Math.min(150, v)) / 1.5;
-  const cls = v >= 100 ? "is-good" : v >= 90 ? "is-mid" : "is-bad";
+export function Progress({ done, total, label }: { done: number; total: number; label?: string }) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <div className={`scorebar ${compact ? "scorebar--compact" : ""}`} role="img" aria-label={`${v}%`}>
-      <div className={`scorebar__fill ${cls}`} style={{ inlineSize: `${w}%` }} />
-      <div className="scorebar__ref" style={{ insetInlineStart: `${100 / 1.5}%` }} />
+    <div className="progress" role="img" aria-label={label ?? `${done}/${total}`}>
+      <div className="progress__fill" style={{ inlineSize: `${pct}%` }} />
     </div>
   );
 }
 
-export function Delta({ value, unit }: { value: number | null | undefined; unit?: string }) {
-  if (value === null || value === undefined) return <span className="delta">—</span>;
-  const cls = value > 0.05 ? "delta--up" : value < -0.05 ? "delta--down" : "";
+export function Avatar({ name, size = "md" }: { name: string | null | undefined; size?: "sm" | "md" }) {
   return (
-    <span className={`delta ${cls}`}>
-      {delta(value)}
-      {unit ? <small> {unit}</small> : null}
+    <span className={`avatar avatar--${size} ${name ? "" : "avatar--empty"}`} aria-hidden>
+      {name ? initials(name) : "?"}
     </span>
   );
 }
@@ -114,17 +107,6 @@ export function EmptyState({ title, body, action }: { title: string; body?: stri
       {body ? <p>{body}</p> : null}
       {action}
     </div>
-  );
-}
-
-export function NoData() {
-  const { t, user } = useApp();
-  return (
-    <EmptyState
-      title={t("no_data_title")}
-      body={t("no_data_body")}
-      action={user?.role === "admin" ? <Link className="btn" to="/import">{t("go_import")}</Link> : undefined}
-    />
   );
 }
 

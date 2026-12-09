@@ -38,17 +38,6 @@ def _bool(name: str, default: bool) -> bool:
 
 
 @dataclass(frozen=True)
-class StatusThresholds:
-    """Achievement-% thresholds that map a score to a status. Deterministic and documented."""
-
-    exceeded: float = 105.0  # >= 105%  -> Exceeded
-    achieved: float = 100.0  # >= 100%  -> Achieved
-    on_track: float = 90.0  # >= 90%   -> On Track
-    at_risk: float = 75.0  # >= 75%   -> At Risk
-    # < 75% -> Below Target
-
-
-@dataclass(frozen=True)
 class Settings:
     database_url: str = field(
         default_factory=lambda: os.getenv("NEXORA_DATABASE_URL", f"sqlite:///{BASE_DIR / 'nexora.db'}")
@@ -74,9 +63,6 @@ class Settings:
             if o.strip()
         ]
     )
-    max_upload_mb: int = field(default_factory=lambda: int(os.getenv("NEXORA_MAX_UPLOAD_MB", "10")))
-    pdf_font_path: str | None = field(default_factory=lambda: os.getenv("NEXORA_PDF_FONT") or None)
-    thresholds: StatusThresholds = field(default_factory=StatusThresholds)
 
     @property
     def ai_live(self) -> bool:
