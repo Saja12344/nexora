@@ -434,7 +434,9 @@ a.feed__text:hover { text-decoration: underline; }
 }
 @media (max-width: 860px) {
   :root { --gutter: 18px; }
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .main, .content, .sidebar { min-inline-size: 0; }
+  .page__head { flex-wrap: wrap; gap: 12px; }
   .sidebar { position: static; block-size: auto; border-inline-end: 0; border-block-end: 1px solid var(--rule); padding: 14px 18px; }
   nav { display: flex; overflow-x: auto; gap: 18px; padding-block: 10px 4px; }
   .nav__group { display: flex; gap: 4px; margin: 0; align-items: center; }
