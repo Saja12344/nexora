@@ -97,6 +97,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
+/** Render children in another language (e.g. a report in its own language) without changing the UI language. */
+export function LangScope({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const parent = useApp();
+  const value = useMemo<AppState>(
+    () => ({
+      ...parent,
+      lang,
+      t: (key, vars) => translate(lang, key, vars),
+      list: (key) => dictionaries[lang][key] as unknown as string[],
+      status: (s) => (s ? STATUS_LABELS[lang][s] ?? s : "—"),
+      deptName: (name, nameAr) => (lang === "ar" && nameAr ? nameAr : name ?? "—"),
+    }),
+    [parent, lang],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
 export function useApp(): AppState {
   const v = useContext(Ctx);
   if (!v) throw new Error("useApp outside provider");

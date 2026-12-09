@@ -30,7 +30,7 @@ from ..config import settings
 log = logging.getLogger("nexora.reports")
 
 INK = colors.HexColor("#171717")
-ACCENT = colors.HexColor("#F15A29")
+ACCENT = colors.HexColor("#6E6E6B")  # calm grey labels; no colour accent
 MUTED = colors.HexColor("#8E8E8A")
 RULE = colors.HexColor("#DADAD6")
 
@@ -185,6 +185,15 @@ def render_pdf(report: dict) -> bytes:
     def ST(x):
         return STATUS_AR.get(x, x or "") if rtl else (x or "")
 
+    def SCOPE(x):
+        if not rtl or not x:
+            return x or ""
+        if x == "Organization-wide":
+            return "المؤسسة كاملة"
+        if x.startswith("Department: "):
+            return "القسم: " + D(x[len("Department: "):])
+        return x
+
     st = {
         "eyebrow": ParagraphStyle("eyebrow", fontName=bold, fontSize=8, textColor=ACCENT, leading=10, alignment=align),
         "title": ParagraphStyle("title", fontName=bold, fontSize=24, leading=28, textColor=INK, alignment=align),
@@ -203,7 +212,7 @@ def render_pdf(report: dict) -> bytes:
     story.append(Paragraph(S(f"{t['title']} · {m['period']}"), st["title"]))
     story.append(Spacer(1, 4))
     created = report.get("created_at") or datetime.now(timezone.utc).isoformat()
-    story.append(Paragraph(S(f"{t['scope']}: {m['scope']}   ·   {t['generated']}: {created[:16].replace('T', ' ')} UTC"), st["muted"]))
+    story.append(Paragraph(S(f"{t['scope']}: {SCOPE(m['scope'])}   ·   {t['generated']}: {created[:16].replace('T', ' ')} UTC"), st["muted"]))
     story.append(Spacer(1, 6))
     story.append(HRFlowable(width="100%", thickness=1.2, color=INK))
     story.append(Spacer(1, 8))
@@ -255,7 +264,8 @@ def render_pdf(report: dict) -> bytes:
 
     story.append(Paragraph(S(t["gaps"]), st["h2"]))
     story.append(table([t["goal"], t["owner"], t["ach"]],
-                       [[g["title"], g.get("employee") or "", fmt(g["achievement"], "%")] for g in m["gaps"]["goals"]],
+                       [[(g.get("title_ar") or g["title"]) if rtl else g["title"], g.get("employee") or "", fmt(g["achievement"], "%")]
+                        for g in m["gaps"]["goals"]],
                        [95 * mm, 45 * mm, 30 * mm]))
 
     story.append(Paragraph(S(t["riskgoals"]), st["h2"]))

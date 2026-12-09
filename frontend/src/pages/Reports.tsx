@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { EmptyState, ErrorState, Kpi, Loading, ModeBadge, NoData, ScoreBar, Section, StatusPill, Delta } from "../components/ui";
 import { api, downloadBlob } from "../lib/api";
-import { useApp, useAsync } from "../lib/app";
+import { LangScope, useApp, useAsync } from "../lib/app";
 import { num, pct, periodLabel } from "../lib/format";
 import type { TKey } from "../lib/i18n";
 import type { ReportListItem, ReportPayload } from "../lib/types";
@@ -17,11 +17,11 @@ export default function ReportsPage() {
 
   if (meta && !meta.periods.length) return <NoData />;
 
-  const generate = async () => {
+  const generate = async (target: "en" | "ar" = reportLang) => {
     setBusy(true);
     setErr(null);
     try {
-      const r = await api.post<ReportPayload>("/api/reports", { period, lang: reportLang });
+      const r = await api.post<ReportPayload>("/api/reports", { period, lang: target });
       setReport(r);
       list.reload();
     } catch (e) {
@@ -34,7 +34,9 @@ export default function ReportsPage() {
   const open = async (id: number) => {
     setErr(null);
     try {
-      setReport(await api.get<ReportPayload>(`/api/reports/${id}`));
+      const r = await api.get<ReportPayload>(`/api/reports/${id}`);
+      setReport(r);
+      setReportLang(r.lang);
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -44,7 +46,7 @@ export default function ReportsPage() {
     if (!report) return;
     setPdfBusy(true);
     try {
-      await downloadBlob(`/api/reports/${report.id}/pdf`, `nexora-report-${report.period}-${report.id}.pdf`);
+      await downloadBlob(`/api/reports/${report.id}/pdf`, `nexora-report-${report.period}-${report.lang}-${report.id}.pdf`);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -62,12 +64,20 @@ export default function ReportsPage() {
         <div className="toolbar">
           <label className="field field--inline">
             <span>{t("report_language")}</span>
-            <select value={reportLang} onChange={(e) => setReportLang(e.target.value as "en" | "ar")}>
+            <select
+              value={reportLang}
+              onChange={(e) => {
+                const next = e.target.value as "en" | "ar";
+                setReportLang(next);
+                // A report is written in one language: switching regenerates it, so the view and PDF always match.
+                if (report && report.lang !== next) void generate(next);
+              }}
+            >
               <option value="en">English</option>
               <option value="ar">العربية</option>
             </select>
           </label>
-          <button className="btn" onClick={generate} disabled={busy}>
+          <button className="btn" onClick={() => generate()} disabled={busy}>
             {busy ? t("generating") : t("generate")}
           </button>
         </div>
@@ -76,7 +86,11 @@ export default function ReportsPage() {
 
       <div className="grid grid--3-1">
         <div>
-          {busy ? <Loading rows={8} /> : report ? <ReportView r={report} onPdf={pdf} pdfBusy={pdfBusy} /> : <EmptyState title={t("generate")} body={t("analyst_lede")} />}
+          {busy ? <Loading rows={8} /> : report ? (
+            <LangScope lang={report.lang}>
+              <ReportView r={report} onPdf={pdf} pdfBusy={pdfBusy} />
+            </LangScope>
+          ) : <EmptyState title={t("generate")} body={t("analyst_lede")} />}
         </div>
         <Section title={t("previous_reports")}>
           {list.error ? (
@@ -112,11 +126,22 @@ function ReportView({ r, onPdf, pdfBusy }: { r: ReportPayload; onPdf: () => void
   const ai = r.ai;
   // Render the report body in the report's language and direction.
   const dir = r.lang === "ar" ? "rtl" : "ltr";
+  const arDept = new Map(m.departments.map((d) => [d.name, d.name_ar]));
+  const dn = (name: string | null | undefined) => deptName(name, name ? arDept.get(name) : null);
   return (
     <article className="report" dir={dir} lang={r.lang}>
       <header className="report__head">
         <div>
-          <div className="eyebrow">NEXORA · {m.scope}</div>
+          <div className="eyebrow">
+            NEXORA ·{" "}
+            {lang !== "ar"
+              ? m.scope
+              : m.scope === "Organization-wide"
+                ? "المؤسسة كاملة"
+                : m.scope.startsWith("Department: ")
+                  ? `القسم: ${dn(m.scope.slice("Department: ".length))}`
+                  : m.scope}
+          </div>
           <h2>{periodLabel(m.period, r.lang)}</h2>
           <div className="muted small">
             {t("generated_at")} {new Date(r.created_at).toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB")} · #{r.id}
@@ -172,7 +197,7 @@ function ReportView({ r, onPdf, pdfBusy }: { r: ReportPayload; onPdf: () => void
           <ul className="achievers">
             {m.achievers.map((a) => (
               <li key={a.name}>
-                <span>{a.name} <span className="muted small">· {a.department}</span></span>
+                <span>{a.name} <span className="muted small">· {dn(a.department)}</span></span>
                 <span className="mono">{pct(a.score)}</span>
                 <StatusPill status={a.status} />
               </li>
@@ -192,8 +217,8 @@ function ReportView({ r, onPdf, pdfBusy }: { r: ReportPayload; onPdf: () => void
               {m.gaps.goals.map((g, i) => (
                 <tr key={i}>
                   <td>
-                    {g.title}
-                    <div className="muted small">{g.employee} · {g.department}</div>
+                    {lang === "ar" && g.title_ar ? g.title_ar : g.title}
+                    <div className="muted small">{g.employee} · {dn(g.department)}</div>
                   </td>
                   <td className="num mono">{num(g.actual)} / {num(g.target)} <span className="muted">{g.unit}</span></td>
                   <td className="num mono">{pct(g.achievement)}</td>
@@ -210,8 +235,8 @@ function ReportView({ r, onPdf, pdfBusy }: { r: ReportPayload; onPdf: () => void
             {m.at_risk_goals.map((g, i) => (
               <tr key={i}>
                 <td>
-                  <span className="tag">{t(`level_${g.level}` as TKey)}</span> {g.title}
-                  <div className="muted small">{g.employee ?? g.department ?? ""}</div>
+                  <span className="tag">{t(`level_${g.level}` as TKey)}</span> {lang === "ar" && g.title_ar ? g.title_ar : g.title}
+                  <div className="muted small">{g.employee ?? dn(g.department) ?? ""}</div>
                 </td>
                 <td className="num mono">{pct(g.achievement)}</td>
                 <td><StatusPill status={g.status} /></td>
@@ -245,7 +270,7 @@ function ReportView({ r, onPdf, pdfBusy }: { r: ReportPayload; onPdf: () => void
               </div>
               <div className="recs__meta">
                 <span className="small">{t("owner")}: {rec.owner}</span>
-                <span className={`tag ${rec.priority === "high" ? "tag--accent" : ""}`}>{rec.priority}</span>
+                <span className={`tag ${rec.priority === "high" ? "tag--accent" : ""}`}>{t(`priority_${rec.priority}` as TKey)}</span>
               </div>
             </li>
           ))}

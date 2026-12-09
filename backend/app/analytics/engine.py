@@ -564,6 +564,7 @@ class Analytics:
         cur = self.ind[(self.ind["period"] == p) & (self.ind["achievement"] < 100)].sort_values("achievement")
         names = self.ds.employees.set_index("id")["name"].to_dict()
         goals = [{"goal_id": int(g["goal_id"]), "code": g["code"], "title": g["title"],
+                  "title_ar": (g["title_ar"] if "title_ar" in g and isinstance(g["title_ar"], str) else None),
                   "employee": names.get(int(g["employee_id"])), "department": self.ds.dept_name(int(g["department_id"])),
                   "target": r1(g["target"]), "actual": r1(g["actual"]), "unit": g["unit"],
                   "achievement": r1(g["achievement"]), "shortfall": r1(g["gap"])} for _, g in cur.head(n).iterrows()]

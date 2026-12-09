@@ -263,7 +263,7 @@ export interface ReportPayload {
     movers: Dashboard["movers"];
     at_risk_goals: RiskGoal[];
     anomalies: Anomaly[];
-    gaps: { goals: { title: string; employee: string; department: string; target: number; actual: number; unit: string; achievement: number; shortfall: number }[]; departments: { name: string; score: number; gap_to_target_pp: number }[] };
+    gaps: { goals: { title: string; title_ar?: string | null; employee: string; department: string; target: number; actual: number; unit: string; achievement: number; shortfall: number }[]; departments: { name: string; score: number; gap_to_target_pp: number }[] };
     alignment: { alignment_rate: number | null; unaligned_count: number; dependencies: Dependency[] };
   };
   ai: {

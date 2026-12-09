@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { DeptBars, StatusStack, TrendChart } from "../components/charts";
 import { Delta, ErrorState, Kpi, Loading, NoData, ScoreBar, Section, StatusPill } from "../components/ui";
@@ -8,6 +9,7 @@ import type { TKey } from "../lib/i18n";
 import type { Dashboard } from "../lib/types";
 
 export default function OverviewPage() {
+  const [showAllRisk, setShowAllRisk] = useState(false);
   const { t, period, lang, deptName, meta } = useApp();
   const { data, error, loading, reload } = useAsync(() => api.get<Dashboard>("/api/dashboard", { period }), [period]);
 
@@ -69,7 +71,7 @@ export default function OverviewPage() {
         <Section index="04" title={t("at_risk_title")} aside={<span className="muted mono">{data.at_risk_total}</span>}>
           {data.at_risk_goals.length ? (
             <ul className="risklist">
-              {data.at_risk_goals.map((g) => (
+              {(showAllRisk ? data.at_risk_goals : data.at_risk_goals.slice(0, 5)).map((g) => (
                 <li key={`${g.level}-${g.goal_id}`}>
                   <div className="risklist__main">
                     <span className="tag">{t(`level_${g.level}` as TKey)}</span>
@@ -87,6 +89,11 @@ export default function OverviewPage() {
           ) : (
             <p className="muted">{t("none")}</p>
           )}
+          {data.at_risk_goals.length > 5 ? (
+            <button className="linkbtn mt" onClick={() => setShowAllRisk((v) => !v)}>
+              {showAllRisk ? t("show_less") : `${t("show_more")} (${data.at_risk_goals.length - 5})`}
+            </button>
+          ) : null}
         </Section>
       </div>
 

@@ -148,7 +148,7 @@ export default function ImportPage() {
               {preview.fields.map((f) => (
                 <tr key={f.key} className={f.required && !mapping[f.key] ? "is-missing" : ""}>
                   <td>
-                    <strong>{f.label}</strong> {f.required ? <span className="tag tag--accent">{t("required")}</span> : null}
+                    <strong>{f.label}</strong> {f.required ? <span className="tag">{t("required")}</span> : null}
                     <div className="mono small muted">{f.key}</div>
                   </td>
                   <td>

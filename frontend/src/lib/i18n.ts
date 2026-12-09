@@ -233,6 +233,11 @@ const en = {
   db_totals: "Database",
   records: "Records",
   done: "Done",
+  show_more: "Show more",
+  show_less: "Show less",
+  priority_high: "High",
+  priority_medium: "Medium",
+  priority_low: "Low",
 };
 
 type Dict = typeof en;
@@ -461,6 +466,11 @@ const ar: Dict = {
   db_totals: "قاعدة البيانات",
   records: "السجلات",
   done: "تم",
+  show_more: "عرض المزيد",
+  show_less: "عرض أقل",
+  priority_high: "عالية",
+  priority_medium: "متوسطة",
+  priority_low: "منخفضة",
 };
 
 export const dictionaries: Record<Lang, Dict> = { en, ar };
