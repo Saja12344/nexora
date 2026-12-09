@@ -45,10 +45,18 @@ def to_openai_messages(system: str | None, messages: list[dict]) -> list[dict]:
             continue
         if m["role"] == "assistant":
             text = "\n".join(_block_get(b, "text", "") for b in content if _block_get(b, "type") == "text").strip()
-            calls = [{"id": _block_get(b, "id"), "type": "function",
-                      "function": {"name": _block_get(b, "name"),
-                                   "arguments": json.dumps(_block_get(b, "input") or {}, ensure_ascii=False)}}
-                     for b in content if _block_get(b, "type") == "tool_use"]
+            calls = []
+            for b in content:
+                if _block_get(b, "type") != "tool_use":
+                    continue
+                call = {"id": _block_get(b, "id"), "type": "function",
+                        "function": {"name": _block_get(b, "name"),
+                                     "arguments": json.dumps(_block_get(b, "input") or {}, ensure_ascii=False)}}
+                # Provider-specific data that must be echoed back unchanged
+                # (e.g. Gemini's extra_content.google.thought_signature).
+                if _block_get(b, "extra_content"):
+                    call["extra_content"] = _block_get(b, "extra_content")
+                calls.append(call)
             msg: dict = {"role": "assistant", "content": text or None}
             if calls:
                 msg["tool_calls"] = calls
@@ -93,7 +101,8 @@ def from_openai(data: dict, structured: bool) -> SimpleNamespace:
         except json.JSONDecodeError:
             args = {}
         blocks.append(SimpleNamespace(type="tool_use", id=call.get("id") or f"call_{i}", name=fn.get("name", ""),
-                                      input=args if isinstance(args, dict) else {}))
+                                      input=args if isinstance(args, dict) else {},
+                                      extra_content=call.get("extra_content")))
     stop = STOP.get(choice.get("finish_reason") or "stop", "end_turn")
     if any(b.type == "tool_use" for b in blocks):
         stop = "tool_use"

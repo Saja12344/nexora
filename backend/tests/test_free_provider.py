@@ -55,7 +55,8 @@ def test_message_translation_round_trip():
 def test_tool_loop_runs_on_free_provider(client, tokens, compat):
     sent, replies = compat
     replies += [
-        _msg(tool_calls=[{"id": "c1", "type": "function", "function": {"name": "get_timeline", "arguments": "{}"}}],
+        _msg(tool_calls=[{"id": "c1", "type": "function", "function": {"name": "get_timeline", "arguments": "{}"},
+                          "extra_content": {"google": {"thought_signature": "sig-1"}}}],
              finish="tool_calls"),
         _msg("We are behind the needed pace."),
     ]
@@ -66,6 +67,8 @@ def test_tool_loop_runs_on_free_provider(client, tokens, compat):
     assert body["evidence"][0]["tool"] == "get_timeline"
     assert sent[0]["tools"][0]["type"] == "function"
     assert sent[1]["messages"][-1]["role"] == "tool"
+    # Gemini's thought signature is sent back with the function call.
+    assert sent[1]["messages"][-2]["tool_calls"][0]["extra_content"] == {"google": {"thought_signature": "sig-1"}}
     assert all(p["max_tokens"] <= settings.ai_max_tokens for p in sent)
 
 
