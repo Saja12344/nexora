@@ -3,7 +3,7 @@ import { useApp } from "../lib/app";
 import type { TKey } from "../lib/i18n";
 import { FloatingAssistant } from "./AiPanels";
 import { TaskDrawerHost } from "./TaskDrawer";
-import { Avatar, ModeBadge } from "./ui";
+import { Avatar } from "./ui";
 
 const NAV: { to: string; key: TKey }[] = [
   { to: "/", key: "nav_home" },
@@ -14,7 +14,7 @@ const NAV: { to: string; key: TKey }[] = [
 ];
 
 export function Layout() {
-  const { user, t, lang, setLang, logout, meta } = useApp();
+  const { user, t, lang, setLang, logout } = useApp();
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -35,7 +35,6 @@ export function Layout() {
           </div>
         </nav>
         <div className="sidebar__foot">
-          {meta ? <ModeBadge mode={meta.ai.mode} model={meta.ai.model} /> : null}
           <div className="who">
             <Avatar name={user?.name} size="sm" />
             <div>

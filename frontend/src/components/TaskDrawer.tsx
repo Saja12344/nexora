@@ -252,7 +252,7 @@ function TaskForm({ task, initialCategory, initialStatus, initialMilestone, onDo
           </button>
           {suggestion ? (
             <span className="small">
-              <span className={`mode mode--${suggestion.mode}`}><i aria-hidden />{suggestion.mode === "live" ? t("mode_live") : t("mode_demo")}</span>{" "}
+              {suggestion.mode === "demo" ? <><span className="mode mode--demo"><i aria-hidden />{t("mode_demo")}</span>{" "}</> : null}
               {suggestion.reason}
               {suggestion.limited && suggestion.notice ? <span className="muted"> — {suggestion.notice}</span> : null}
             </span>

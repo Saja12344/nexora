@@ -194,10 +194,13 @@ export function Markdown({ text }: { text: string }) {
 
 export function ModeBadge({ mode, model }: { mode: "live" | "demo"; model?: string | null }) {
   const { t } = useApp();
+  // Live AI needs no badge; rule-based answers are labelled so they are never mistaken for the model.
+  void model;
+  if (mode === "live") return null;
   return (
     <span className={`mode mode--${mode}`}>
       <i aria-hidden />
-      {mode === "live" ? `${t("mode_live")}${model ? ` · ${model}` : ""}` : t("mode_demo")}
+      {t("mode_demo")}
     </span>
   );
 }

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import Callable, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -11,6 +12,8 @@ from ..auth import current_user
 from ..config import demo_mode, settings
 from ..db import get_db
 from ..models import Task, User
+
+log = logging.getLogger("nexora.ai.routes")
 
 router = APIRouter(prefix="/api/ai", tags=["ai"])
 
@@ -39,12 +42,12 @@ class SuggestIn(BaseModel):
 
 
 LIMIT_TXT = {
-    "user": {"ar": "استهلكت حصتك اليومية من الذكاء الاصطناعي المجاني ({n} طلبات). هذه إجابة تجريبية من القوالب على نفس البيانات، وتتجدد الحصة غداً.",
-             "en": "You have used your free daily AI allowance ({n} requests). This is a template (demo) answer from the same data; the allowance renews tomorrow."},
-    "limit": {"ar": "تم الوصول لحد الاستخدام المجاني للذكاء الاصطناعي حالياً. هذه إجابة تجريبية من القوالب على نفس البيانات. حاول بعد قليل.",
-              "en": "The free AI usage limit has been reached for now. This is a template (demo) answer from the same data. Try again in a little while."},
-    "error": {"ar": "تعذّر الوصول لمزوّد الذكاء الاصطناعي ({e}). هذه إجابة تجريبية من القوالب على نفس البيانات.",
-              "en": "The AI provider is unavailable ({e}). This is a template (demo) answer from the same data."},
+    "user": {"ar": "استهلكت حصتك اليومية من الذكاء الاصطناعي المجاني ({n} طلبات). هذه الإجابة من محرك القواعد على نفس البيانات، وتتجدد الحصة غداً.",
+             "en": "You have used your free daily AI allowance ({n} requests). This answer comes from the rule engine over the same data; the allowance renews tomorrow."},
+    "limit": {"ar": "الذكاء الاصطناعي مشغول حالياً، فهذه الإجابة من محرك القواعد على نفس البيانات. حاول بعد قليل.",
+              "en": "The AI is busy right now, so this answer comes from the rule engine over the same data. Try again in a little while."},
+    "error": {"ar": "الذكاء الاصطناعي غير متاح الآن، فهذه الإجابة من محرك القواعد على نفس البيانات.",
+              "en": "The AI is unavailable right now, so this answer comes from the rule engine over the same data."},
 }
 
 
@@ -74,7 +77,8 @@ def _run(fn: Callable[[], dict], lang: str, user: User | None = None) -> dict:
             raise HTTPException(502, str(exc)) from None
         if isinstance(exc, analyst.LimitReached):
             return _as_demo(fn, LIMIT_TXT["limit"][lang])
-        return _as_demo(fn, LIMIT_TXT["error"][lang].format(e=str(exc).rstrip(".")))
+        log.warning("AI unavailable, answering from rules: %s", exc)
+        return _as_demo(fn, LIMIT_TXT["error"][lang])
 
 
 @router.get("/status")

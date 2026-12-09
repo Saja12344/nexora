@@ -12,10 +12,8 @@ from .grounding import check_grounding
 from .tools import TeamToolbox
 
 NOTICE = {
-    "en": "Demo mode — no AI API key is configured. This answer was built by fixed templates from the team's "
-          "task data. It is not live AI.",
-    "ar": "وضع تجريبي — لم يتم إعداد مفتاح الذكاء الاصطناعي. هذه الإجابة مبنية بقوالب ثابتة من بيانات مهام الفريق، "
-          "وليست ذكاءً اصطناعياً حياً.",
+    "en": "Built by NEXORA's rule engine from the team's task data.",
+    "ar": "مبنية بمحرك القواعد في نكسورا من بيانات مهام الفريق.",
 }
 
 CAT = {
