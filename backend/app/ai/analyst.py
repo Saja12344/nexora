@@ -15,8 +15,9 @@ import anthropic
 from sqlalchemy.orm import Session
 
 from ..config import settings
-from . import coach, demo
+from . import coach, demo, quota
 from .grounding import check_grounding
+from .providers import OpenAICompatClient, ProviderError
 from .tools import TOOL_DEFINITIONS, TeamToolbox, to_json
 
 log = logging.getLogger("nexora.ai")
@@ -62,20 +63,48 @@ class AIUnavailable(Exception):
     """Raised when the live provider fails; message is safe to show to users."""
 
 
-def _client() -> anthropic.Anthropic:
+class LimitReached(AIUnavailable):
+    """The app's own request limit (per minute or per day) was reached."""
+
+
+def _client() -> Any:
+    if settings.ai_provider != "anthropic":
+        return OpenAICompatClient(settings.ai_base_url or "", settings.ai_api_key or "")
     return anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=2, timeout=120)
 
 
-def _create(client: anthropic.Anthropic, **kwargs) -> Any:
+def _create(client: Any, **kwargs) -> Any:
     """Create a message, with server-side refusal fallbacks when enabled."""
+    if isinstance(client, OpenAICompatClient):
+        return client.create(**kwargs)
     if settings.ai_use_fallbacks:
         return client.beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **kwargs)
     return client.messages.create(**kwargs)
 
 
-def _call(client: anthropic.Anthropic, **kwargs) -> Any:
+def _provider_error(exc: ProviderError) -> AIUnavailable:
+    log.warning("AI provider error %s: %s", exc.status, str(exc)[:300])
+    body = str(exc).lower()
+    if exc.status in (401, 403) or (exc.status == 400 and ("api key" in body or "api_key" in body)):
+        return AIUnavailable("The AI provider rejected the configured API key.")
+    if exc.status == 404:
+        return AIUnavailable(f"The configured AI model '{settings.ai_model}' was not found at the provider.")
+    if exc.status == 429:
+        return LimitReached("The free AI quota at the provider is used up for now.")
+    if exc.status is None:
+        return AIUnavailable("Could not reach the AI provider (network error).")
+    return AIUnavailable("The AI provider returned an error. Please try again.")
+
+
+def _call(client: Any, **kwargs) -> Any:
+    blocked = quota.take_request()
+    if blocked:
+        raise LimitReached("The app's AI request limit for this " + ("minute" if blocked == "minute" else "day")
+                           + " was reached.")
     try:
         return _create(client, **kwargs)
+    except ProviderError as exc:
+        raise _provider_error(exc) from None
     except anthropic.AuthenticationError:
         raise AIUnavailable("The AI provider rejected the configured API key.") from None
     except anthropic.PermissionDeniedError:
@@ -83,7 +112,7 @@ def _call(client: anthropic.Anthropic, **kwargs) -> Any:
     except anthropic.NotFoundError:
         raise AIUnavailable(f"The configured AI model '{settings.ai_model}' was not found.") from None
     except anthropic.RateLimitError:
-        raise AIUnavailable("The AI provider is rate limiting requests. Please try again shortly.") from None
+        raise LimitReached("The AI provider is rate limiting requests. Please try again shortly.") from None
     except anthropic.BadRequestError as exc:
         log.warning("AI bad request: %s", exc)
         if "credit balance" in str(exc).lower():

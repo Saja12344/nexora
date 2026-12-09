@@ -22,6 +22,7 @@ export function Insights({ limit }: { limit?: number }) {
       <div className="insights-box__meta">
         <ModeBadge mode={data.mode} model={data.model} />
       </div>
+      {data.limited && data.notice ? <div className="notice">{data.notice}</div> : null}
       {items.length ? (
         <ul className="insights">
           {items.map((i) => (

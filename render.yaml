@@ -1,0 +1,21 @@
+# Render Blueprint: New → Blueprint → pick this repo. Free web service, one container.
+# Add the AI key in the Render dashboard (Environment) — never in this file or in git.
+services:
+  - type: web
+    name: nexora
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NEXORA_SECRET_KEY
+        generateValue: true
+      - key: NEXORA_AI_PROVIDER
+        value: gemini            # gemini | groq | openrouter | anthropic
+      - key: GEMINI_API_KEY      # or GROQ_API_KEY / OPENROUTER_API_KEY
+        sync: false              # entered by you in the dashboard; not stored in the repo
+      - key: NEXORA_AI_USER_DAILY_LIMIT
+        value: "20"
+      - key: NEXORA_AI_DAILY_REQUEST_LIMIT
+        value: "200"
+      - key: NEXORA_AI_MINUTE_REQUEST_LIMIT
+        value: "10"

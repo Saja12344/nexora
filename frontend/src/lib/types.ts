@@ -110,6 +110,7 @@ export interface AiAnswer {
   mode: "live" | "demo";
   model: string | null;
   notice?: string;
+  limited?: boolean;
   answer: string;
   evidence: Evidence[];
   grounding: Grounding;
@@ -172,6 +173,7 @@ export interface InsightsResponse {
   mode: "live" | "demo";
   model: string | null;
   notice: string | null;
+  limited?: boolean;
   insights: Insight[];
 }
 
@@ -200,4 +202,18 @@ export interface TaskSuggestion {
   assignee_id: number | null;
   milestone_id: number | null;
   reason: string;
+  notice?: string;
+  limited?: boolean;
+}
+
+export interface AiStatus {
+  mode: "live" | "demo";
+  provider: string | null;
+  model: string | null;
+  reason: string | null;
+  usage: {
+    user_daily_limit: number | null;
+    user_used_today: number;
+    user_remaining_today: number | null;
+  };
 }

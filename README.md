@@ -89,15 +89,53 @@ writes, and its output is checked before anyone sees it.**
 | Evaluation | A labelled set (EN/AR, including titles with no keywords) compares the rule baseline with the model: `python -m app.ai.evals` (baseline) or `--live` | `ai/evals.py` |
 | Tests without a key | The live paths are tested with a mocked client: tool loop, invented-owner rejection, invented-number fallback | `tests/` |
 
-## AI assistant: live mode and demo mode
+## AI providers: free tier, paid, or demo
 
-* **Live**: set `ANTHROPIC_API_KEY` in `backend/.env`. Never put it in the
-  frontend or in git. The assistant uses Claude through the Anthropic SDK with
-  read-only tools over the task data. Every number in an answer is checked
-  against what those tools returned.
+The AI layer works with any of these. Set **one** key as an environment
+variable (in `backend/.env` locally, or in your host's dashboard). Never put a
+key in the frontend or in git.
+
+| Provider | Key variable | Cost | Default model |
+|---|---|---|---|
+| Google Gemini (AI Studio) | `GEMINI_API_KEY` | free tier | `gemini-3.1-flash-lite` |
+| Groq | `GROQ_API_KEY` | free tier | `openai/gpt-oss-120b` |
+| OpenRouter | `OPENROUTER_API_KEY` | free `:free` models | set `NEXORA_AI_MODEL` |
+| Anthropic (Claude) | `ANTHROPIC_API_KEY` | paid | `claude-opus-5-5` |
+| Any OpenAI-compatible API | `NEXORA_AI_BASE_URL` + `NEXORA_AI_API_KEY` | — | set `NEXORA_AI_MODEL` |
+
+Free-tier models and limits change often. Check which models your key can use
+in the provider's console, and set `NEXORA_AI_MODEL` if the default is not
+available to you.
+
+* **How it works on free providers**: `app/ai/providers.py` translates the
+  same requests (tool loop, JSON-schema outputs) to the OpenAI chat-completions
+  format. All validation runs the same way on every provider: real owners
+  only, valid categories, grounded numbers.
+* **Usage limits** (`app/ai/quota.py`): each person gets
+  `NEXORA_AI_USER_DAILY_LIMIT` AI actions a day (default 20). The server also
+  caps provider requests per minute and per day (defaults 10 and 200), so a
+  shared free key isn't exhausted. The assistant shows how many uses are left.
+* **Never breaks**: if a limit is hit, or the provider returns 429 or is down,
+  the answer comes from the demo templates over the same data. It carries a
+  clear notice, not an error.
 * **Demo**: with no key, answers are built from templates over the same real
   task data. They are always labelled **Demo mode** in the UI and in the API
   (`"mode": "demo"`).
+
+## Deploy (free)
+
+The repo ships a `Dockerfile`, which builds the React app and serves it together
+with the API from one container, and a Render blueprint (`render.yaml`).
+
+1. Push the repo to GitHub. On Render, choose **New → Blueprint** and pick the repo.
+2. When asked, paste your `GEMINI_API_KEY` (or switch `NEXORA_AI_PROVIDER` and
+   use another key) in Render's environment settings.
+3. Open the URL. Demo accounts are seeded on start.
+
+Notes: the free plan sleeps when idle. The SQLite demo data is reset on every
+restart, which suits a showcase. For data that persists, set
+`NEXORA_DATABASE_URL` to a Postgres database. Vercel only suits the frontend:
+it can't hold the SQLite file and doesn't run a long-lived API process.
 
 ## Tests
 
@@ -110,13 +148,15 @@ cd frontend && npm run build  # type-check + production build
 
 See `backend/.env.example`. The main variables are:
 
-* `ANTHROPIC_API_KEY`
+* one AI key: `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` or `ANTHROPIC_API_KEY`
+* `NEXORA_AI_PROVIDER`, `NEXORA_AI_MODEL` (optional)
+* `NEXORA_AI_USER_DAILY_LIMIT`, `NEXORA_AI_DAILY_REQUEST_LIMIT`, `NEXORA_AI_MINUTE_REQUEST_LIMIT`
 * `NEXORA_DATABASE_URL`: SQLite by default, or any SQLAlchemy URL.
 * `NEXORA_SECRET_KEY`: set this in production.
 * `NEXORA_CORS_ORIGINS`
 
 ## Tech stack
 
-FastAPI · SQLAlchemy 2 · Anthropic Python SDK · React 19 · TypeScript · Vite · React Router
+FastAPI · SQLAlchemy 2 · Anthropic Python SDK / OpenAI-compatible APIs · React 19 · TypeScript · Vite · React Router
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.

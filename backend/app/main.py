@@ -28,7 +28,8 @@ async def lifespan(_: FastAPI):
         with SessionLocal() as db:
             if seed(db):
                 log.info("Seeded fictional demo team")
-    log.info("AI mode: %s", f"live ({settings.ai_model})" if settings.ai_live else "demo (no ANTHROPIC_API_KEY)")
+    log.info("AI mode: %s", f"live ({settings.ai_provider}: {settings.ai_model})" if settings.ai_live
+             else "demo (no AI provider key set)")
     yield
 
 

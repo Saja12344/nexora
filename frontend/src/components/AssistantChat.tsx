@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../lib/api";
 import { useApp } from "../lib/app";
 import type { TKey } from "../lib/i18n";
-import type { AiAnswer } from "../lib/types";
+import type { AiAnswer, AiStatus } from "../lib/types";
 import { ErrorState, Markdown, ModeBadge } from "./ui";
 
 interface Msg {
@@ -33,6 +33,12 @@ export function AssistantChat({ context, compact = false }: { context: ChatConte
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<AiStatus | null>(null);
+  const refreshStatus = () => api.get<AiStatus>("/api/ai/status").then(setStatus).catch(() => setStatus(null));
+
+  useEffect(() => {
+    void refreshStatus();
+  }, []);
 
   useEffect(() => {
     sessionStorage.setItem(STORE, JSON.stringify(messages.slice(-30)));
@@ -58,6 +64,7 @@ export function AssistantChat({ context, compact = false }: { context: ChatConte
       setMessages((m) => [...m, { role: "assistant", content: "", error: (e as Error).message }]);
     } finally {
       setBusy(false);
+      void refreshStatus();
     }
   };
 
@@ -76,6 +83,11 @@ export function AssistantChat({ context, compact = false }: { context: ChatConte
       <div className="chatbox__bar">
         {context.task ? (
           <span className="ctxchip">✦ {t("context_task", { t: context.task.title })}</span>
+        ) : null}
+        {status?.mode === "live" && status.usage.user_daily_limit ? (
+          <span className="muted small">
+            {t("ai_left", { n: status.usage.user_remaining_today ?? 0, m: status.usage.user_daily_limit })}
+          </span>
         ) : null}
         {messages.length ? (
           <button className="linkbtn" onClick={() => setMessages([])}>

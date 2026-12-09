@@ -97,6 +97,14 @@ Removing a member leaves their open tasks unassigned.
   prompt forbids inventing tasks, people or numbers.
 * `grounding.py`: extracts every number in the answer, ignoring dates, and
   checks it against the tool results. Unverified numbers are shown to the user.
+* `providers.py`: an adapter for OpenAI-compatible APIs (Gemini, Groq, OpenRouter). It turns
+  Messages-style requests (system, content blocks, `tool_use`/`tool_result`,
+  `output_config.format`) into chat-completions requests, and turns the replies back. If a
+  provider rejects `json_schema`, the request is retried with `json_object`, with the schema
+  in the prompt.
+* `quota.py`: per-person daily actions, plus server-wide request limits per minute and per day,
+  held in memory. `routers/ai_routes._run` answers in demo mode, with a notice, when a limit is
+  hit or the provider fails (`NEXORA_AI_FALLBACK_TO_DEMO`).
 * `demo.py`: used when no API key is set. Intent matching (EN/AR) plus
   templated answers built from the same tools, always labelled demo mode.
 
